@@ -333,3 +333,767 @@
 
   .header-wrap--fixa{ padding: 10px 12px 0; }
 }
+
+/* =========================================================
+   8 · A LINGUAGEM DA MOLDURA NAS OUTRAS DOBRAS
+
+   A hero virou um bloco inserido. Pra pagina nao ficar com
+   uma dobra "emoldurada" e o resto sangrando ate a borda,
+   as dobras que o Angelo pediu pra repaginar recebem a
+   mesma moldura: raio de 20px, filete de 1px, fundo quase
+   preto, recuo igual ao da hero.
+   ========================================================= */
+
+:root{
+  --moldura-raio: 20px;
+  --moldura-linha: rgba(255,255,255,0.10);
+  --moldura-fundo: #0b0b0b;
+}
+
+/* ---- DOBRA 2 · os numeros em particula ---- */
+.stats-section{ padding-inline: 16px; }
+
+.stats-section .stats{
+  border: 1px solid var(--moldura-linha);
+  border-radius: var(--moldura-raio);
+  background: var(--moldura-fundo);
+  padding: 44px 48px;
+  margin-inline: auto;
+}
+
+/* ---- DOBRA 3 · a dor ---- */
+.dor-section .dor-inner{
+  border: 1px solid var(--moldura-linha);
+  border-radius: var(--moldura-raio);
+  background: var(--moldura-fundo);
+  padding: 48px;
+}
+
+/* ---- DOBRA 4 · as quatro frentes ----
+   A moldura envolve so a lista, nao o cabecalho: o titulo
+   fica do lado de fora anunciando o bloco, como na ref 3. */
+.frentes-section .frentes-list{
+  border: 1px solid var(--moldura-linha);
+  border-radius: var(--moldura-raio);
+  background: var(--moldura-fundo);
+  padding: 8px 32px;
+}
+
+@media (max-width: 1100px){
+  .stats-section .stats{ padding: 34px 28px; }
+  .dor-section .dor-inner{ padding: 34px 28px; }
+  .frentes-section .frentes-list{ padding: 6px 22px; }
+}
+
+@media (max-width: 640px){
+  .stats-section{ padding-inline: 10px; }
+  .stats-section .stats{ padding: 26px 18px; border-radius: 18px; }
+  .dor-section .dor-inner{ padding: 26px 18px; border-radius: 18px; }
+  .frentes-section .frentes-list{ padding: 4px 16px; border-radius: 18px; }
+}
+
+/* =========================================================
+   9 · DOBRAS 5 e 6 · A PILHA DE MOLDURAS DO PORTFOLIO
+
+   O carrossel horizontal vira uma pilha: cada projeto e uma
+   moldura que ocupa a secao inteira e fica presa no topo
+   (position: sticky). Rolando, a de baixo sobe e cobre a de
+   cima, que recua de escala e escurece.
+
+   O recuo vem da variavel --recuo (0 a 1), escrita por JS a
+   cada quadro. So transform e filter mudam, entao a conta
+   roda na GPU.
+   ========================================================= */
+
+.proj-pilha{
+  display: block;
+  position: relative;
+  /* sticky morre dentro de qualquer ancestral com overflow
+     diferente de visible */
+  overflow: visible;
+}
+
+.proj-pilha .proj-card{
+  position: sticky;
+  top: 104px;
+  width: 100%;
+  height: 66svh;
+  min-height: 400px;
+  max-height: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 28px;
+  border: 1px solid var(--moldura-linha);
+  border-radius: var(--moldura-raio);
+  background: var(--moldura-fundo);
+  overflow: hidden;
+  transform-origin: 50% 0%;
+  transform: scale(calc(1 - var(--recuo, 0) * 0.055))
+             translateY(calc(var(--recuo, 0) * -16px));
+  filter: brightness(calc(1 - var(--recuo, 0) * 0.42));
+  /* a largura animada era do carrossel; aqui ela so atrapalha */
+  transition: none;
+  will-change: transform, filter;
+}
+
+/* a ultima nao recua: nao ha nada pra cobri-la */
+.proj-pilha .proj-card:last-child{ margin-bottom: 0; }
+
+/* o card "ativo" do carrossel dobrava de largura */
+.proj-pilha .proj-card--active{ width: 100%; }
+
+.proj-pilha .proj-thumb{
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  border-radius: 0;
+}
+
+.proj-pilha .proj-thumb img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a faixa de informacao fecha a moldura por baixo, dentro
+   dela, como o Angelo pediu */
+.proj-pilha .proj-meta{
+  flex: none;
+  gap: 48px;
+  padding: 18px 28px 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  background: rgba(8,8,8,0.82);
+  transition: none;
+}
+
+.proj-pilha .proj-card--active .proj-meta{ gap: 48px; }
+
+/* o filete de 30px de margem abria um buraco dentro da faixa */
+.proj-pilha .proj-rule{ margin: 9px 0; }
+
+/* o trilho era a barra de rolagem do carrossel: sem carrossel,
+   ele vira um controle morto */
+.proj-section .proj-track{ display: none; }
+
+@media (prefers-reduced-motion: reduce){
+  .proj-pilha .proj-card{
+    position: static;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (max-width: 1100px){
+  .proj-pilha .proj-card{ top: 92px; height: 58svh; min-height: 360px; }
+  .proj-pilha .proj-meta{ gap: 28px; padding: 14px 20px 16px; }
+}
+
+@media (max-width: 640px){
+  .proj-pilha .proj-card{
+    top: 80px;
+    height: 52svh;
+    min-height: 320px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+  }
+  .proj-pilha .proj-meta{
+    gap: 14px;
+    padding: 12px 16px 14px;
+  }
+  .proj-pilha .proj-rule{ margin: 6px 0; }
+}
+
+/* =========================================================
+   10 · RITMO VERTICAL ENTRE AS MOLDURAS
+
+   Com moldura, toda sobra de altura vira faixa morta visivel.
+   Antes o texto flutuava no preto e ninguem percebia. Regra:
+   moldura colada na outra com o mesmo respiro da hero (16px
+   de recuo lateral) e um vao vertical unico entre dobras.
+   ========================================================= */
+
+:root{ --vao-dobra: 56px; }
+
+/* ---- DOBRA 2 ----
+   A moldura dos numeros tinha a largura do conteudo (~580px),
+   metade das outras. Passa a ter a mesma largura das demais. */
+.stats-section{
+  padding: var(--vao-dobra) 16px 0;
+}
+
+.stats-section .stats{
+  width: 100%;
+  max-width: 1240px;
+  justify-content: space-evenly;
+  gap: 40px;
+}
+
+/* ---- DOBRA 3 ----
+   A dobra e presa na tela de proposito (o JS troca o item lido
+   conforme a rolagem). Em vez de centralizar uma moldura baixa
+   numa tela inteira, a moldura ocupa a tela: o conteudo fica
+   centralizado dentro dela e nao sobra faixa morta fora. */
+.dor-pin{
+  padding: var(--vao-dobra) 16px;
+}
+
+.dor-section .dor-inner{
+  max-width: 1240px;
+  min-height: calc(100svh - (var(--vao-dobra) * 2));
+  justify-content: center;
+}
+
+/* ---- DOBRA 4 ----
+   min-height de 1024px pra tres itens que ocupam ~680 deixava
+   ~350px de vazio no fim da dobra. */
+.frentes-section{
+  min-height: 0;
+  padding-top: var(--vao-dobra);
+  padding-bottom: var(--vao-dobra);
+}
+
+@media (max-width: 1100px){
+  :root{ --vao-dobra: 44px; }
+  .stats-section .stats{ gap: 24px; }
+}
+
+@media (max-width: 640px){
+  :root{ --vao-dobra: 32px; }
+  .stats-section{ padding-inline: 10px; }
+  .dor-pin{ padding-inline: 10px; }
+  .dor-section .dor-inner{ min-height: 0; }
+}
+
+/* ---- DOBRA 3 · ESCALA DENTRO DA MOLDURA ----
+   O texto da dor nasceu pra flutuar solto no preto (titulo de
+   29px, itens de 18px). Dentro de uma moldura de tela cheia ele
+   deixa a caixa oca. A saida e escala, nao empurrar titulo e
+   lista pras pontas: isso afastaria a informacao.
+
+   O topo da dobra presa abre espaco pra barra condensada, que
+   senao encostava na borda de cima da moldura. */
+.dor-pin{
+  padding-top: 88px;
+}
+
+.dor-section .dor-inner{
+  min-height: calc(100svh - 88px - var(--vao-dobra));
+  padding: 56px 64px;
+  gap: 40px;
+}
+
+.dor-section .dor-title{
+  font-size: 46px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 17ch;
+}
+
+.dor-section .dor-list{ gap: 22px; }
+.dor-section .dor-text{ font-size: 21px; }
+.dor-section .dor-bar{ height: 52px; }
+.dor-section .dor-item.is-active .dor-text{ font-size: 40px; }
+
+@media (max-width: 1100px){
+  .dor-pin{ padding-top: 80px; }
+  .dor-section .dor-inner{
+    min-height: calc(100svh - 80px - var(--vao-dobra));
+    padding: 40px 36px;
+    gap: 32px;
+  }
+  .dor-section .dor-title{ font-size: 34px; }
+  .dor-section .dor-text{ font-size: 18px; }
+  .dor-section .dor-item.is-active .dor-text{ font-size: 28px; }
+}
+
+@media (max-width: 640px){
+  .dor-pin{ padding-top: 72px; }
+  .dor-section .dor-inner{ padding: 28px 20px; gap: 24px; }
+  .dor-section .dor-title{ font-size: 27px; }
+  .dor-section .dor-text{ font-size: 16px; }
+  .dor-section .dor-bar{ height: 40px; }
+  .dor-section .dor-item.is-active .dor-text{ font-size: 22px; }
+}
+
+/* titulo da dor sem palavra viuva na ultima linha */
+.dor-section .dor-title{ max-width: 24ch; text-wrap: balance; }
+
+/* =========================================================
+   11 · BARRA CONDENSADA NO MODO CLARO
+
+   Com as dobras claras virando molduras inseridas no preto, a
+   barra passa a ficar sobre o recuo escuro. O modo claro antigo
+   (quase transparente, texto escuro) sumiria ali. Vira um pill
+   branco solido: le sobre o preto e sobre o branco.
+   ========================================================= */
+
+.header-wrap--fixa.header-wrap--claro .nav{
+  background: rgba(255,255,255,0.94);
+  border-color: rgba(0,0,0,0.08);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* =========================================================
+   12 · DOBRA 8 · METODO
+
+   A dobra branca vira uma moldura branca inserida no preto,
+   mesma linguagem da hero. O bloco preso (pin) e a moldura:
+   e ele que fica parado na tela enquanto as etapas sobem.
+   ========================================================= */
+
+.pedido-section{
+  background: var(--preto);
+  padding: 0 16px;
+}
+
+.pedido-pin{
+  top: 88px;
+  min-height: calc(100svh - 88px - 16px);
+  border-radius: var(--moldura-raio);
+  overflow: hidden;
+  padding: 56px 72px;
+}
+
+/* a etapa coberta encolhe a partir do topo e escurece um pouco.
+   `scale` e `translate` sao propriedades separadas de `transform`,
+   entao somam com o translateY que o JS escreve inline sem brigar */
+.etapa{
+  transform-origin: 50% 0%;
+  scale: calc(1 - var(--recuo, 0) * 0.06);
+  translate: 0 calc(var(--recuo, 0) * -12px);
+  filter: brightness(calc(1 - var(--recuo, 0) * 0.1));
+}
+
+@media (prefers-reduced-motion: reduce){
+  .etapa{ scale: none; translate: none; filter: none; }
+}
+
+/* =========================================================
+   13 · DOBRA 9 · PERGUNTAS
+
+   Estava grande demais: titulo de 44px, cada pergunta com 38px
+   de padding e icone de 66px. Vira uma moldura clara com duas
+   colunas: titulo preso a esquerda, perguntas compactas a
+   direita. Mesma informacao, metade da altura.
+   ========================================================= */
+
+.perguntas-section{
+  background: var(--preto);
+  padding: var(--vao-dobra) 16px;
+}
+
+.perguntas-section .perguntas-inner{
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+  column-gap: 56px;
+  row-gap: 10px;
+  align-items: start;
+  max-width: none;
+  padding: 56px 64px;
+  border-radius: var(--moldura-raio);
+  background: var(--neutro-200);
+}
+
+.perguntas-section .perguntas-inner > h2{
+  /* so a primeira linha da grade. Ocupar 20 linhas pra ficar preso
+     criava 14 linhas vazias, cada uma com o row-gap: ~140px de buraco
+     no fim da moldura. Com 6 perguntas o bloco cabe numa tela, entao
+     o titulo nem precisa ficar preso. */
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 36px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.perguntas-section .pergunta{
+  grid-column: 2;
+  border-radius: 14px;
+}
+
+.perguntas-section .pergunta-toggle{
+  padding: 20px 24px;
+  gap: 24px;
+}
+
+.perguntas-section .pergunta h3{
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.perguntas-section .pergunta-resposta-track p{
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.perguntas-section .pergunta-icone,
+.perguntas-section .pergunta-icone img{
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+@media (max-width: 1100px){
+  .perguntas-section .perguntas-inner{
+    grid-template-columns: 1fr;
+    padding: 40px 32px;
+  }
+  .perguntas-section .perguntas-inner > h2{
+    grid-row: auto;
+    position: static;
+    font-size: 30px;
+    margin-bottom: 14px;
+  }
+  .perguntas-section .pergunta{ grid-column: 1; }
+  .pedido-pin{ padding: 44px 36px; top: 80px; }
+}
+
+@media (max-width: 640px){
+  .pedido-section{ padding: 0 10px; }
+  .pedido-pin{ padding: 32px 18px; top: 72px; border-radius: 18px; }
+  .perguntas-section{ padding-inline: 10px; }
+  .perguntas-section .perguntas-inner{ padding: 28px 16px; border-radius: 18px; }
+  .perguntas-section .perguntas-inner > h2{ font-size: 26px; }
+  .perguntas-section .pergunta-toggle{ padding: 16px 16px; gap: 14px; }
+  .perguntas-section .pergunta h3{ font-size: 15.5px; }
+}
+
+/* =========================================================
+   14 · DOBRA 10 · CTA FINAL
+
+   Fecha a pagina do jeito que ela abre: moldura de 20px, ondas
+   e lanterna no fundo. O canvas mede o mouse contra o proprio
+   pai, a .cta-moldura, entao a lanterna acende so dentro dela.
+   ========================================================= */
+
+.cta-final{
+  background: var(--preto);
+  padding: var(--vao-dobra) 16px 16px;
+  overflow: visible;
+  min-height: 0;
+}
+
+.cta-moldura{
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--moldura-raio);
+  border: 1px solid rgba(255,255,255,0.10);
+  background: #070707;
+  min-height: 72svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-moldura .hero-bg{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cta-moldura .cta-final-inner{
+  position: relative;
+  z-index: 1;
+  padding: 72px 32px;
+}
+
+@media (max-width: 640px){
+  .cta-final{ padding-inline: 10px; padding-bottom: 10px; }
+  .cta-moldura{ min-height: 0; border-radius: 18px; }
+  .cta-moldura .cta-final-inner{ padding: 48px 18px; }
+}
+
+/* =========================================================
+   15 · RODAPE NOVO
+
+   O antigo tinha um bloco diferente pra cada tamanho de tela
+   (marca so no tablet, formulario falso so no celular, redes so
+   fora do desktop) e o contato era texto, nao link. O novo e uma
+   estrutura so, que se reorganiza: marca e CTA em cima, tres
+   colunas de link, base com direitos e redes. Embaixo de tudo,
+   o nome gigante cortado pela borda.
+   ========================================================= */
+
+.rodape-novo{
+  background: var(--preto);
+  padding: 16px 16px 0;
+  overflow: hidden;
+}
+
+.rodape-moldura{
+  border: 1px solid var(--moldura-linha);
+  border-radius: var(--moldura-raio);
+  background: var(--moldura-fundo);
+  padding: 44px 48px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.rodape-topo{
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.rodape-marca{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 380px;
+}
+
+.rodape-marca img{ width: 120px; height: auto; display: block; }
+
+.rodape-marca p{
+  font-size: 15px;
+  line-height: 1.45;
+  color: #8a8a8a;
+}
+
+.rodape-colunas{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.rodape-coluna h3{
+  font-family: 'Archivo', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--laranja-500);
+  margin-bottom: 14px;
+}
+
+.rodape-coluna ul{
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rodape-coluna li{
+  font-size: 15px;
+  line-height: 1.4;
+  color: #8a8a8a;
+}
+
+.rodape-coluna a{
+  display: inline-block;
+  padding-block: 4px;
+  color: var(--neutro-100);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.rodape-coluna a:hover{ color: var(--laranja-400); }
+
+.rodape-base{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.rodape-base p{
+  font-size: 13px;
+  color: #7d7d7d;
+}
+
+.rodape-redes{ display: flex; gap: 6px; }
+
+.rodape-redes a{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.rodape-redes a:hover{
+  border-color: var(--laranja-500);
+  background: rgba(255,89,0,0.1);
+}
+
+.rodape-redes img{ display: block; }
+
+/* o nome gigante: metade dele fica abaixo da borda da pagina */
+.rodape-nome{
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: clamp(96px, 21vw, 340px);
+  line-height: 0.78;
+  letter-spacing: -0.05em;
+  text-align: center;
+  color: #131313;
+  margin-top: 18px;
+  margin-bottom: -0.2em;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px){
+  .rodape-moldura{ padding: 36px 32px 22px; }
+}
+
+@media (max-width: 640px){
+  .rodape-novo{ padding: 10px 10px 0; }
+  .rodape-moldura{ padding: 28px 20px 20px; gap: 30px; border-radius: 18px; }
+  .rodape-topo{ flex-direction: column; align-items: stretch; }
+  .rodape-topo .btn-primary{ width: 100%; justify-content: center; }
+  .rodape-colunas{ grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .rodape-coluna:last-child{ grid-column: 1 / -1; }
+  .rodape-base{ flex-direction: column-reverse; align-items: flex-start; }
+}
+
+/* a .cta-final antiga e um flex centralizado: sem largura explicita
+   a moldura encolhia ate a largura do texto e ficava mais estreita
+   que todas as outras molduras da pagina */
+.cta-moldura{ width: 100%; }
+
+/* =========================================================
+   16 · UM SISTEMA SO DE LARGURA
+
+   A pagina tinha duas familias de moldura: 1393px (hero,
+   metodo, perguntas, cta, rodape) e 1225-1240px (numeros, dor,
+   frentes, portfolio). As bordas nao se alinhavam de uma dobra
+   pra outra, o que le como quebra de layout.
+
+   Regra unica: toda moldura encosta no mesmo recuo lateral
+   (16px) e para no mesmo teto (1600px, centralizada). Dentro
+   dela, um recuo interno unico pra texto (--moldura-pad), e os
+   titulos que ficam fora da moldura usam o mesmo recuo, pra
+   alinhar com o conteudo de dentro.
+   ========================================================= */
+
+:root{
+  --moldura-max: 1600px;
+  --moldura-pad: 48px;
+  --recuo-pagina: 16px;
+}
+
+/* as secoes que ainda tinham 100px de lado */
+.frentes-section,
+.proj-section{
+  padding-left: var(--recuo-pagina);
+  padding-right: var(--recuo-pagina);
+}
+
+/* os containers que paravam em 1240 */
+.stats-section .stats,
+.dor-section .dor-inner,
+.frentes-section .frentes-inner,
+.proj-section .proj-inner{
+  max-width: var(--moldura-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* as molduras que ja iam de borda a borda ganham o mesmo teto */
+.hero-moldura,
+.pedido-pin,
+.perguntas-section .perguntas-inner,
+.cta-moldura,
+.rodape-moldura{
+  max-width: var(--moldura-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* recuo interno unico nas molduras de texto */
+.stats-section .stats,
+.dor-section .dor-inner,
+.perguntas-section .perguntas-inner,
+.rodape-moldura{
+  padding-left: var(--moldura-pad);
+  padding-right: var(--moldura-pad);
+}
+
+.frentes-section .frentes-list{
+  padding-left: var(--moldura-pad);
+  padding-right: var(--moldura-pad);
+}
+
+/* titulos fora da moldura alinham com o texto de dentro */
+.frentes-header,
+.proj-header,
+.proj-cta{
+  padding-left: var(--moldura-pad);
+  padding-right: var(--moldura-pad);
+}
+
+@media (max-width: 1100px){
+  :root{ --moldura-pad: 32px; }
+}
+
+@media (max-width: 640px){
+  :root{ --moldura-pad: 18px; --recuo-pagina: 10px; }
+}
+
+/* no tablet e no celular o CSS original tira o fundo do pin e pinta
+   a SECAO de branco. Com a secao virando o recuo preto, o pin ficava
+   transparente: cartoes sobre preto e o titulo (texto escuro) sumia.
+   O branco volta pra moldura. */
+@media (max-width: 1100px){
+  .pedido-pin{ background: #fff; }
+}
+
+/* =========================================================
+   17 · LINHA DE CIMA DA HERO ABAIXO DE 1100px
+
+   Nessas larguras os links viram o botao de menu, e o pill de
+   vidro ficava vazio: uma barra sem nada dentro. Ele deixa de
+   ser pill e vira so o espaco que empurra contato e menu pra
+   direita. Sem vidro tambem resolve o painel de links, que o
+   backdrop-filter prendia dentro do pill (bloco de referencia).
+   ========================================================= */
+@media (max-width: 1100px){
+  .hero-topo{ position: relative; }
+
+  .hero-nav{
+    flex: 1;
+    min-width: 0;
+    position: static;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .hero-topo .btn-secondary{
+    flex: none;
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .hero-topo .nav-links{
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    width: auto;
+    z-index: 30;
+    padding: 6px 20px 14px;
+    border-radius: 18px;
+    background: rgba(10,10,10,0.94);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+}

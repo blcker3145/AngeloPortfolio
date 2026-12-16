@@ -3614,7 +3614,7 @@
         <span class="proj-tag-tablet">Projetos em destaque</span>
       </div>
 
-      <div class="proj-scroll">
+      <div class="proj-pilha">
 
         <div class="proj-card">
           <a class="proj-thumb" href="case-ai-comet.html" aria-label="Ver o projeto AI Comet">
@@ -3675,9 +3675,6 @@
       <div class="proj-cta">
         <a href="#" class="btn-light" data-qualifica>Quero algo assim pro meu negócio →</a>
         <a href="https://www.behance.net/FanzeDesign" class="btn-secondary" target="_blank" rel="noopener noreferrer">Portfólio completo no Behance →</a>
-        <div class="proj-track" role="slider" tabindex="0" aria-label="Progresso do carrossel de projetos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <span class="proj-track-thumb"></span>
-        </div>
       </div>
 
     </div>
@@ -3692,7 +3689,7 @@
         <p>Carrossel · Estático · Impressos</p>
       </div>
 
-      <div class="proj-scroll">
+      <div class="proj-pilha">
 
         <div class="proj-card">
           <a class="proj-thumb" href="case-social-ai-comet.html" aria-label="Ver o projeto AI Comet · social media">
@@ -3753,9 +3750,6 @@
       <div class="proj-cta">
         <a href="#" class="btn-light" data-qualifica>Quero algo assim pro meu negócio →</a>
         <a href="https://www.behance.net/FanzeDesign" class="btn-secondary" target="_blank" rel="noopener noreferrer">Portfólio completo no Behance →</a>
-        <div class="proj-track" role="slider" tabindex="0" aria-label="Progresso do carrossel de projetos para social media" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <span class="proj-track-thumb"></span>
-        </div>
       </div>
 
     </div>
@@ -4022,8 +4016,8 @@
 
   <!-- DÉCIMA DOBRA · cta final -->
   <section class="cta-final" id="comecar">
-    <div class="cta-final-glow cta-final-glow--esq" aria-hidden="true"></div>
-    <div class="cta-final-glow cta-final-glow--dir" aria-hidden="true"></div>
+   <div class="cta-moldura">
+    <canvas class="hero-bg" aria-hidden="true"></canvas>
     <div class="cta-final-inner">
       <div class="cta-final-texto">
         <h2>Me conta o que <br class="cta-final-quebra">seu negócio precisa.</h2>
@@ -4038,89 +4032,73 @@
       </div>
       <p class="cta-final-nota">Sem cadastro e sem compromisso. Seus dados de contato só entram no último passo.</p>
     </div>
+   </div><!-- /.cta-moldura -->
   </section>
 
   </main>
 
-  <footer class="rodape">
-    <!-- bloco exclusivo do tablet: logo + bio curta, à esquerda do
-         rodapé em duas colunas (o Figma desse breakpoint não usa nem o
-         badge nem o formulário do mobile) -->
-    <div class="rodape-tablet-brand">
-      <img decoding="async" width="139" height="42" class="rodape-tablet-logo" src="teste.site/assets/Icons/Icons-Angelo.site/Vector-4.svg" alt="Angelo">
-      <p>Designer gráfico focado em marcas que desejam atrair clientes de alto valor.</p>
-    </div>
-    <a class="badge" href="#">
-      <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/img/Imagens-Angelo.site/Badge/avatar.png.png" alt="Angelo Felipe">
-      <span>Angelo Felipe</span>
-    </a>
+  <footer class="rodape-novo">
+    <div class="rodape-moldura">
 
-    <!-- bloco exclusivo do mobile: no Figma os CTAs saem da dobra final
-         e vêm pro rodapé, junto do logo e do começo do formulário -->
-    <div class="rodape-mobile">
-      <img decoding="async" width="139" height="42" class="rodape-logo" src="teste.site/assets/Icons/Icons-Angelo.site/Vector-4.svg" alt="Angelo">
-      <div class="rodape-form">
-        <input class="rodape-campo" type="text" name="nome" placeholder="Seu nome" aria-label="Seu nome">
-        <a href="#" class="btn-primary rodape-enviar" data-qualifica>
-          Solicitar Projeto
+      <div class="rodape-topo">
+        <div class="rodape-marca">
+          <img decoding="async" loading="lazy" width="139" height="42" src="teste.site/assets/Icons/Icons-Angelo.site/Vector-4.svg" alt="Angelo">
+          <p>Designer gráfico focado em marcas que desejam atrair clientes de alto valor.</p>
+        </div>
+        <a href="#" class="btn-primary" data-qualifica>
+          Começar meu projeto
           <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg" alt="">
         </a>
       </div>
+
+      <nav class="rodape-colunas" aria-label="Rodapé">
+        <div class="rodape-coluna">
+          <h3>Navegar</h3>
+          <ul>
+            <li><a href="#trabalho">Trabalho</a></li>
+            <li><a href="#frentes">Frentes</a></li>
+            <li><a href="#metodo">Método</a></li>
+            <li><a href="#perguntas">Perguntas</a></li>
+            <li><a href="precos.html">Tabela de preços</a></li>
+          </ul>
+        </div>
+        <div class="rodape-coluna">
+          <h3>Frentes</h3>
+          <ul>
+            <li>Identidade visual</li>
+            <li>Site</li>
+            <li>Conteúdo pra redes</li>
+            <li>Estruturação de perfil</li>
+          </ul>
+        </div>
+        <div class="rodape-coluna">
+          <h3>Contato</h3>
+          <ul>
+            <li><a href="https://wa.me/5521992268562" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="https://instagram.com/angelo.odesigner" target="_blank" rel="noopener noreferrer">@angelo.odesigner</a></li>
+            <li><a href="https://www.behance.net/FanzeDesign" target="_blank" rel="noopener noreferrer">Behance</a></li>
+            <li><a href="#" data-qualifica>Solicitar orçamento</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="rodape-base">
+        <p>© 2026 Angelo Felipe · Rio de Janeiro, RJ</p>
+        <div class="rodape-redes">
+          <a href="https://www.behance.net/FanzeDesign" aria-label="Behance" target="_blank" rel="noopener noreferrer">
+            <img loading="lazy" decoding="async" width="24" height="15" src="teste.site/assets/Icons/Icons-Angelo.site/Social/behance.svg" alt="">
+          </a>
+          <a href="https://instagram.com/angelo.odesigner" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <img loading="lazy" decoding="async" width="20" height="20" src="teste.site/assets/Icons/Icons-Angelo.site/Social/instagram.svg" alt="">
+          </a>
+        </div>
+      </div>
+
     </div>
 
-    <div class="rodape-cols">
-      <div class="rodape-col">
-        <h3>Angelo Felipe</h3>
-        <ul>
-          <li>Designer gráfico</li>
-          <li>Rio de Janeiro, RJ</li>
-        </ul>
-      </div>
-      <div class="rodape-col">
-        <h3>Navegar</h3>
-        <ul>
-          <li><a href="#trabalho">Trabalho</a></li>
-          <li><a href="case-ai-comet.html">Case AI Comet</a></li>
-          <li><a href="#metodo">Método</a></li>
-          <li><a href="#perguntas">Perguntas</a></li>
-          <li><a href="precos.html">Tabela de preços</a></li>
-        </ul>
-      </div>
-      <div class="rodape-col">
-        <h3>Onde me achar</h3>
-        <ul>
-          <li>@angelo.odesigner</li>
-          <li>behance.net/FanzeDesign</li>
-          <li>Solicitar orçamento</li>
-        </ul>
-      </div>
-      <div class="rodape-col">
-        <h3>Frentes</h3>
-        <ul>
-          <li>Identidade visual</li>
-          <li>Site</li>
-          <li>Conteúdo pra redes</li>
-          <li>Estruturação de perfil</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- exclusivo do tablet: barra final com direitos + ícones sociais,
-         separada por um filete das colunas de link acima -->
-    <p class="rodape-tablet-copy">© 2026 Angelo Felipe. Todos os direitos reservados.</p>
-
-    <!-- fecha o rodapé no mobile e no tablet; no desktop fica escondido -->
-    <div class="rodape-social">
-      <a href="https://www.behance.net/FanzeDesign" aria-label="Behance" target="_blank" rel="noopener noreferrer">
-        <img loading="lazy" decoding="async" width="24" height="15" src="teste.site/assets/Icons/Icons-Angelo.site/Social/behance.svg" alt="">
-      </a>
-      <a href="https://instagram.com/angelo.odesigner" aria-label="Instagram">
-        <img loading="lazy" decoding="async" width="20" height="20" src="teste.site/assets/Icons/Icons-Angelo.site/Social/instagram.svg" alt="">
-      </a>
-      <a href="#" aria-label="YouTube">
-        <img loading="lazy" decoding="async" width="20" height="20" src="teste.site/assets/Icons/Icons-Angelo.site/Social/youtube.svg" alt="">
-      </a>
-    </div>
+    <!-- o nome gigante cortado pela borda, como na ref 4 (Dominic) e na
+         regra de estilo do Angelo: tipografia enorme como paisagem -->
+    <p class="rodape-nome" aria-hidden="true">Angelo</p>
   </footer>
 
 <script>
@@ -4576,6 +4554,12 @@ document.querySelectorAll('.proj-section').forEach(configurarCarrossel);
     const percursoCartao = Math.max(slot.offsetHeight + 40, ateBordaDaTela);
 
     etapas.forEach((el, i) => {
+      /* recuo: quanto a etapa SEGUINTE ja cobriu esta. Mesmo efeito da
+         pilha do portfolio, pras duas pilhas da pagina falarem igual. */
+      const cobre = i < etapas.length - 1
+        ? Math.min(1, Math.max(0, posGlobal - i)) : 0;
+      el.style.setProperty('--recuo', cobre.toFixed(3));
+
       if(i === 0) return; /* primeiro cartão fica sempre parado no lugar */
       const local = Math.min(1, Math.max(0, posGlobal - (i - 1)));
       el.style.transform = `translateY(${(1 - local) * percursoCartao}px)`;
@@ -4707,9 +4691,8 @@ document.querySelectorAll('.proj-section').forEach(configurarCarrossel);
    Canvas 2D + requestAnimationFrame puro (0 KB de dependência).
    Pausa sozinho quando a dobra sai da tela.
 ========================================= */
-(function(){
-  const canvas = document.querySelector('.hero-bg');
-  if(!canvas) return;
+/* roda uma vez por canvas: a hero e a ultima dobra tem o seu */
+document.querySelectorAll('.hero-bg').forEach(function(canvas){
 
   const hero = canvas.parentElement;
   const ctx = canvas.getContext('2d');
@@ -5037,7 +5020,7 @@ document.querySelectorAll('.proj-section').forEach(configurarCarrossel);
   } else {
     start();
   }
-})();
+});
 </script>
 
 <script>
@@ -5462,6 +5445,58 @@ document.querySelectorAll('.proj-section').forEach(configurarCarrossel);
        ela fica a um fio de distancia da borda */
     barra.classList.toggle('is-visivel', !entradas[0].isIntersecting);
   }, { threshold: 0, rootMargin: '-80px 0px 0px 0px' }).observe(moldura);
+})();
+</script>
+
+<script>
+/* =========================================
+   PORTFOLIO · PILHA DE MOLDURAS
+
+   Cada projeto e uma moldura presa no topo (sticky, no CSS).
+   Aqui so se calcula o quanto a moldura de baixo ja cobriu a
+   de cima, e isso vira --recuo (0 a 1). O CSS transforma o
+   numero em escala e brilho.
+
+   Conta: quando o topo da proxima moldura esta logo abaixo da
+   base da atual, recuo 0. Quando ela chega no ponto de pouso
+   (o mesmo top do sticky), recuo 1.
+========================================= */
+(function(){
+  var pilhas = [].slice.call(document.querySelectorAll('.proj-pilha'));
+  if(!pilhas.length) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var grupos = pilhas.map(function(p){
+    return [].slice.call(p.querySelectorAll('.proj-card'));
+  });
+
+  var pendente = false;
+
+  function atualizar(){
+    pendente = false;
+    grupos.forEach(function(cards){
+      cards.forEach(function(card, i){
+        var prox = cards[i + 1];
+        if(!prox){ card.style.setProperty('--recuo', '0'); return; }
+        var pouso = parseFloat(getComputedStyle(card).top) || 0;
+        var altura = card.offsetHeight;
+        var topoProx = prox.getBoundingClientRect().top;
+        var p = (pouso + altura - topoProx) / altura;
+        p = p < 0 ? 0 : (p > 1 ? 1 : p);
+        card.style.setProperty('--recuo', p.toFixed(3));
+      });
+    });
+  }
+
+  function pedir(){
+    if(pendente) return;
+    pendente = true;
+    requestAnimationFrame(atualizar);
+  }
+
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  atualizar();
 })();
 </script>
 
