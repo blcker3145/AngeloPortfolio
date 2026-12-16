@@ -1097,3 +1097,309 @@
     border: 1px solid rgba(255,255,255,0.12);
   }
 }
+
+/* =========================================================
+   18 · HERO NA ESTETICA DE REFERENCIA (15/12/2026)
+
+   Foto no centro, sangrando ate a base da moldura, com brilho
+   laranja atras. Titulo fino em caixa alta, "seu proposito" em
+   italico laranja. Coluna da direita com texto de apoio e dois
+   cartoes de vidro. Os dois numeros fecham a coluna esquerda,
+   o primeiro em creme pra servir de ancora.
+   ========================================================= */
+.hero-moldura{ background: #0a0605; }
+.hero-moldura .hero-bg{ opacity: .5; }
+
+.hero-grade.hv{
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  grid-template-rows: auto 1fr;
+  column-gap: 40px;
+  row-gap: 0;
+  width: 100%;
+  padding: 16px 16px 40px 56px;
+  /* o brilho mora na grade, nao na moldura: a grade e um contexto de
+     empilhamento (z-index), e o lighten da foto so enxerga o que esta
+     dentro dele. Com o brilho na moldura, a foto nao tinha com o que
+     se fundir e o fundo vinho dela aparecia como uma faixa. */
+  background:
+    radial-gradient(ellipse 48% 75% at 84% 45%, rgba(255,100,14,.85), transparent 74%),
+    radial-gradient(ellipse 40% 60% at 64% 28%, rgba(226,78,10,.45), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 18% 60%, rgba(60,22,8,.55), transparent 75%);
+}
+
+/* ---------- barra: um pill so com logo, links e contato ---------- */
+.hv .hero-topo{
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 12px 10px 28px;
+  border-radius: 999px;
+  background: rgba(12,8,6,.42);
+  border: 1px solid rgba(255,255,255,.10);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  position: relative;
+  z-index: 5;
+}
+.hv-marca{ display: flex; flex: none; }
+.hv-marca img{ height: 30px; width: auto; display: block; }
+.hv .hero-nav{
+  flex: 1;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+}
+.hv .hero-nav .nav-links{ justify-content: center; gap: 40px; }
+.hv .hero-nav .nav-links a{ font-size: 15px; font-weight: 400; color: #f3ece6; }
+.hv .hero-nav .nav-links a:hover{ color: #ff8a3d; }
+.hv .hero-topo > .btn-secondary{
+  flex: none;
+  height: 46px;
+  padding: 0 26px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.55);
+  background: transparent;
+}
+
+/* ---------- foto ---------- */
+.hv-foto{
+  position: absolute;
+  left: 31%;
+  bottom: 0;
+  height: calc(100% - 72px);
+  pointer-events: none;
+}
+.hv-foto img{
+  height: 100%;
+  width: auto;
+  display: block;
+  /* o fundo vinho da foto cede pro brilho laranja que esta atras;
+     rosto e cabelo sao mais claros que ele e ficam */
+  mix-blend-mode: lighten;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 22%, #000 80%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 14%);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(to right, transparent 0, #000 22%, #000 80%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 14%);
+          mask-composite: intersect;
+}
+
+/* ---------- coluna esquerda ---------- */
+.hv-esq{
+  grid-column: 1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-top: 48px;
+}
+.hv-selo{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.28);
+  font: 500 11px/1 'Inter', sans-serif;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: #efe6de;
+  margin: 0 0 26px;
+}
+.hv-selo span{ width: 6px; height: 6px; border-radius: 50%; background: #ff5900; box-shadow: 0 0 10px #ff5900; }
+
+.hero .hv-titulo{
+  font: 300 clamp(52px, 5.4vw, 86px)/.94 'Archivo', sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  color: #f4ebe2;
+  margin: 0;
+}
+/* uma linha por trecho, como na referencia: 4 linhas fixas */
+.hero .hv-titulo > span,
+.hero .hv-titulo > em{ display: block; white-space: nowrap; }
+.hero .hv-titulo em{
+  font-style: italic;
+  font-weight: 300;
+  /* itálico estoura a caixa à direita; o padding evita cortar o O */
+  padding-right: .08em;
+  background: linear-gradient(90deg, #ff4a00 0%, #ff7a2e 55%, #ffb27a 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+.hv-ctas{ display: flex; gap: 12px; margin-top: 40px; }
+.hv-ctas .btn-primary,
+.hv-ctas .btn-secondary{
+  height: 64px;
+  padding: 0 34px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 500;
+  gap: 18px;
+}
+.hv-ctas .btn-secondary{ border: 1px solid rgba(255,255,255,.28); background: rgba(0,0,0,.25); }
+
+.hv-numeros{ display: flex; gap: 16px; margin-top: 72px; }
+.hv-num{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 32px 22px 30px;
+  border-radius: 20px;
+  background: rgba(24,12,6,.48);
+  border: 1px solid rgba(255,255,255,.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hv-num strong{ font: 400 32px/1 'Archivo', sans-serif; letter-spacing: -.02em; color: #f4ebe2; }
+.hv-num span{ font: 400 14px/1.3 'Inter', sans-serif; color: #b9aca1; }
+.hv-num--claro{ background: #f3e6d6; border-color: transparent; }
+.hv-num--claro strong{ color: #1c120b; }
+.hv-num--claro span{ color: #5b4a3d; }
+
+/* ---------- coluna direita ---------- */
+.hv-dir{
+  grid-column: 2;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding-top: 150px;
+}
+.hv-lead{
+  font: 300 18px/1.45 'Inter', sans-serif;
+  color: #f1e5da;
+  margin: 0 0 76px;
+}
+.hv-cartao{
+  border-radius: 22px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.13);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 28px 30px;
+}
+.hv-cartao-titulo{
+  font: 500 11px/1 'Inter', sans-serif;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: #efe6de;
+  margin: 0 0 22px;
+}
+.hv-cartao ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.hv-cartao li a{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 400 15px/1.2 'Inter', sans-serif;
+  color: #f4ebe2;
+  text-decoration: none;
+}
+.hv-cartao li a:hover{ color: #ffb27a; }
+.hv-cartao li svg{ width: 24px; height: 24px; flex: none; }
+.hv-op{
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 30px;
+}
+.hv-op strong{ font: 300 60px/.9 'Archivo', sans-serif; color: #f4ebe2; }
+.hv-op span{ display: flex; flex-direction: column; gap: 4px; font: 400 15px/1.2 'Inter', sans-serif; color: #f4ebe2; }
+.hv-op small{ font-size: 13px; color: #c9bcb0; }
+
+/* ---------- notebook (1101 a 1360): aperta sem empilhar ---------- */
+@media (min-width: 1101px) and (max-width: 1360px){
+  .hero-grade.hv{ grid-template-columns: minmax(0,1fr) 250px; padding-left: 40px; }
+  .hv .hero-nav .nav-links{ gap: 26px; }
+  .hv-foto{ left: 28%; }
+  .hv-num{ padding: 18px 22px; }
+  .hv-num strong{ font-size: 26px; }
+  .hv-dir{ padding-top: 110px; }
+  .hv-lead{ font-size: 16px; margin-bottom: 40px; }
+  .hv-op{ gap: 16px; padding: 18px 22px; }
+  .hv-op strong{ font-size: 50px; }
+  .hv-op small{ white-space: nowrap; font-size: 12px; }
+}
+
+/* ---------- tablet e celular: empilha ---------- */
+@media (max-width: 1100px){
+  .hero-grade.hv{
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 12px 24px;
+  }
+  .hv .hero-topo{ padding: 8px 8px 8px 20px; gap: 12px; }
+  .hv-marca img{ height: 24px; }
+  .hv .hero-nav{ flex: 1; }
+  .hv .hero-topo > .btn-secondary{ height: 40px; padding: 0 18px; font-size: 14px; }
+
+  .hv-esq{ order: 1; padding: 48px 16px 0; justify-content: flex-start; }
+  .hero .hv-titulo{ font-size: clamp(34px, 9.4vw, 72px); }
+  .hv-ctas{ margin-top: 28px; flex-wrap: wrap; }
+  .hv-numeros{ margin-top: 28px; width: 100%; gap: 10px; }
+  .hv-num{ flex: 1; padding: 16px 18px; border-radius: 16px; }
+  .hv-num strong{ font-size: 22px; white-space: nowrap; }
+  .hv-num span{ font-size: 12px; }
+
+  .hv-foto{
+    order: 2;
+    position: relative;
+    left: auto;
+    height: auto;
+    margin: 8px -12px 0;
+    display: flex;
+    justify-content: center;
+  }
+  .hv-foto img{
+    height: auto;
+    width: min(100%, 560px);
+    /* no empilhado a foto termina no peito e se dissolve antes do texto */
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 12%, #000 72%, transparent 100%);
+            mask-image:
+      linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 12%, #000 72%, transparent 100%);
+  }
+
+  .hv-dir{ order: 3; padding: 0 4px; margin-top: -24px; gap: 12px; }
+  .hv-lead{ margin: 0 12px 20px; font-size: 17px; }
+  .hv-op{ margin-top: 0; }
+}
+
+
+@media (max-width: 640px){
+  .hv .hero-topo > .btn-secondary{ padding: 0 14px; font-size: 13px; }
+  .hv-esq{ padding: 36px 8px 0; }
+  .hv-selo{ font-size: 10px; letter-spacing: .2em; margin-bottom: 20px; }
+  .hv-ctas{ width: 100%; }
+  .hv-ctas .btn-primary,
+  .hv-ctas .btn-secondary{ height: 56px; font-size: 16px; padding: 0 24px; flex: 1 1 100%; justify-content: center; }
+  .hv-cartao{ padding: 22px 22px; }
+  .hv-num{ padding: 14px 14px; }
+  .hv-foto img{ width: 100%; max-height: 420px; object-fit: cover; object-position: 50% 0; }
+}
+
+/* painel do menu no empilhado: solido. Com 94% de opacidade o titulo
+   branco da hero aparecia fantasma por tras dos links. */
+@media (max-width: 1100px){
+  .hv .hero-topo .nav-links{ background: #0d0a08; }
+}
