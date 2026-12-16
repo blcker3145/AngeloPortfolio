@@ -1481,3 +1481,78 @@
 @media (prefers-reduced-motion: reduce){
   .hv-seta{ transition: none; }
 }
+
+/* =========================================================
+   20 · VIDRO LIQUIDO ESTILO APPLE
+
+   A lente (fundo entortando na borda, com franja de cor) vem do
+   script "VIDRO LIQUIDO" no fim do index.html, que poe
+   .tem-lente no elemento. Aqui ficam as partes que valem em todo
+   navegador: vidro quase transparente, aro de luz fino e a franja
+   colorida da quina.
+   ========================================================= */
+.vidro-liquido{
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: rgba(255,255,255,.035);
+  border: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.14),
+    inset 1.5px 1.5px 0 -0.5px rgba(255,255,255,.75),
+    inset -1.5px -1.5px 0 -0.5px rgba(255,255,255,.35),
+    inset 0 0 18px rgba(255,255,255,.06),
+    0 18px 40px -12px rgba(0,0,0,.45);
+  backdrop-filter: blur(6px) saturate(170%) brightness(1.08);
+  -webkit-backdrop-filter: blur(6px) saturate(170%) brightness(1.08);
+}
+/* com a lente o desfoque quase some: e a refracao que mostra o vidro */
+.vidro-liquido.tem-lente{ background: rgba(255,255,255,.02); }
+
+/* reflexo especular: um brilho curvo no alto, como luz numa bolha */
+.vidro-liquido::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 90% at 18% -30%, rgba(255,255,255,.30), transparent 48%),
+    radial-gradient(80% 60% at 100% 130%, rgba(255,255,255,.10), transparent 60%);
+  pointer-events: none;
+}
+/* franja cromatica: um aro de 1.5px com as cores que a borda de
+   vidro decompoe (ciano, violeta, ambar), mais forte nas quinas */
+.vidro-liquido::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from 210deg,
+    rgba(120,220,255,.55), rgba(255,255,255,.0) 18%,
+    rgba(190,140,255,.35) 30%, rgba(255,255,255,0) 45%,
+    rgba(255,190,120,.55) 62%, rgba(255,255,255,0) 78%,
+    rgba(120,220,255,.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: blur(.4px);
+  pointer-events: none;
+}
+
+/* vidro BRANCO ("Desde 2022"): leite claro por cima da lente */
+.vidro-liquido.hv-num--claro{
+  background: linear-gradient(135deg, rgba(255,255,255,.90), rgba(255,253,250,.74) 60%, rgba(255,255,255,.84));
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.55),
+    inset 1.5px 1.5px 0 -0.5px #fff,
+    inset -1.5px -1.5px 0 -0.5px rgba(255,255,255,.7),
+    0 18px 40px -12px rgba(0,0,0,.5);
+}
+.vidro-liquido.hv-num--claro.tem-lente{
+  background: linear-gradient(135deg, rgba(255,255,255,.86), rgba(255,253,250,.68) 60%, rgba(255,255,255,.80));
+}
+.vidro-liquido.hv-num--claro::before{
+  background: radial-gradient(120% 90% at 18% -30%, rgba(255,255,255,.7), transparent 50%);
+}

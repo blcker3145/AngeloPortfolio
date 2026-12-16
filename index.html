@@ -3478,8 +3478,8 @@
         <a href="#trabalho" class="btn-secondary">Ver Projetos</a>
       </div>
       <div class="hv-numeros">
-        <div class="hv-num hv-num--claro"><strong>Desde 2022</strong><span>no design</span></div>
-        <div class="hv-num"><strong>40 a 60</strong><span>criativos por dia útil</span></div>
+        <div class="hv-num hv-num--claro vidro-liquido"><strong>Desde 2022</strong><span>no design</span></div>
+        <div class="hv-num vidro-liquido"><strong>40 a 60</strong><span>criativos por dia útil</span></div>
       </div>
     </div>
 
@@ -5483,6 +5483,136 @@ document.querySelectorAll('.hero-bg').forEach(function(canvas){
   window.addEventListener('scroll', pedir, { passive: true });
   window.addEventListener('resize', pedir);
   atualizar();
+})();
+</script>
+
+<script>
+/* =========================================================
+   VIDRO LIQUIDO (estilo Apple)
+
+   O que faz o vidro da Apple parecer vidro nao e o desfoque: e a
+   BORDA funcionando como lente. Perto da quina o fundo entorta,
+   e cada cor entorta um pouco diferente (franja colorida).
+
+   Para cada .vidro-liquido este script desenha num canvas um
+   "mapa de deslocamento" do tamanho exato do elemento: no miolo
+   o pixel fica onde esta; numa faixa perto da borda ele e
+   empurrado ao longo da normal da borda, com forca crescente ate
+   a quina (perfil de lente convexa). O mapa vira um filtro SVG
+   com tres deslocamentos (vermelho, verde e azul com forcas
+   diferentes) somados em "screen", e o filtro entra como
+   backdrop-filter.
+
+   backdrop-filter com url() so funciona em navegador Chromium
+   (Chrome, Edge, Opera, Samsung). No Safari e no Firefox fica o
+   vidro do CSS, sem lente: nada quebra.
+   ========================================================= */
+(function(){
+  var vidros = document.querySelectorAll('.vidro-liquido');
+  if(!vidros.length) return;
+  var ua = navigator.userAgent;
+  /* todo navegador de iPhone e iPad e WebKit por baixo, mesmo o Chrome */
+  var chromium = !!window.chrome && !/Firefox|iPhone|iPad|CriOS|FxiOS|EdgiOS/.test(ua) && CSS.supports('backdrop-filter', 'blur(1px)');
+  if(!chromium) return;
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', '0');
+  svg.setAttribute('height', '0');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.position = 'absolute';
+  document.body.appendChild(svg);
+
+  /* distancia com sinal ate a borda de um retangulo arredondado
+     (negativa dentro) e a normal apontando pra fora */
+  function campo(px, py, w, h, r){
+    var cx = px - w / 2, cy = py - h / 2;
+    var qx = Math.abs(cx) - (w / 2 - r), qy = Math.abs(cy) - (h / 2 - r);
+    var sx = cx < 0 ? -1 : 1, sy = cy < 0 ? -1 : 1;
+    var d, nx, ny;
+    if(qx > 0 && qy > 0){
+      var l = Math.hypot(qx, qy);
+      d = l - r; nx = sx * qx / l; ny = sy * qy / l;
+    } else if(qx > qy){
+      d = qx - r; nx = sx; ny = 0;
+    } else {
+      d = qy - r; nx = 0; ny = sy;
+    }
+    return [d, nx, ny];
+  }
+
+  function mapa(w, h, r, bisel){
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var ctx = c.getContext('2d');
+    var img = ctx.createImageData(w, h);
+    var px = img.data;
+    for(var y = 0; y < h; y++){
+      for(var x = 0; x < w; x++){
+        var f = campo(x + .5, y + .5, w, h, r);
+        var t = -f[0];                      /* distancia ate a borda */
+        var k = 0;
+        if(t < bisel){
+          var s = 1 - Math.max(t, 0) / bisel; /* 1 na quina, 0 no miolo */
+          k = s * s * (3 - 2 * s);            /* lente suave */
+        }
+        var i = (y * w + x) * 4;
+        px[i]     = 128 - f[1] * k * 127;
+        px[i + 1] = 128 - f[2] * k * 127;
+        px[i + 2] = 128;
+        px[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL();
+  }
+
+  function canal(id, escala, matriz, nome){
+    return '<feDisplacementMap in="borrado" in2="mapa" scale="' + escala + '" xChannelSelector="R" yChannelSelector="G" result="d' + nome + '"/>' +
+           '<feColorMatrix in="d' + nome + '" type="matrix" values="' + matriz + '" result="' + nome + '"/>';
+  }
+
+  var n = 0;
+  function montar(el){
+    var b = el.getBoundingClientRect();
+    var w = Math.round(b.width), h = Math.round(b.height);
+    if(w < 4 || h < 4) return;
+    if(el._lente && el._lente.w === w && el._lente.h === h) return;
+    var r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, h / 2);
+    /* faixa de lente estreita e miolo limpo, como no vidro da Apple */
+    var bisel = Math.min(16, h * .22);
+    var forca = Math.min(44, h * .55);
+    var id = el._lente ? el._lente.id : 'lente-' + (n++);
+    var url = mapa(w, h, r, bisel);
+    var antigo = document.getElementById(id);
+    if(antigo) antigo.remove();
+    var f = document.createElementNS(NS, 'filter');
+    f.setAttribute('id', id);
+    f.setAttribute('x', '0'); f.setAttribute('y', '0');
+    f.setAttribute('width', w); f.setAttribute('height', h);
+    f.setAttribute('filterUnits', 'userSpaceOnUse');
+    f.setAttribute('primitiveUnits', 'userSpaceOnUse');
+    f.setAttribute('color-interpolation-filters', 'sRGB');
+    f.innerHTML =
+      '<feImage href="' + url + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="mapa"/>' +
+      '<feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="borrado"/>' +
+      canal(id, forca,        '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0', 'r') +
+      canal(id, forca * .92,  '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 'g') +
+      canal(id, forca * .84,  '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 'b') +
+      '<feBlend in="r" in2="g" mode="screen" result="rg"/>' +
+      '<feBlend in="rg" in2="b" mode="screen" result="rgb"/>' +
+      '<feColorMatrix in="rgb" type="saturate" values="1.5"/>';
+    svg.appendChild(f);
+    el._lente = { id: id, w: w, h: h };
+    el.style.backdropFilter = 'url(#' + id + ')';
+    el.style.webkitBackdropFilter = 'url(#' + id + ')';
+    el.classList.add('tem-lente');
+  }
+
+  var ro = new ResizeObserver(function(itens){
+    itens.forEach(function(it){ montar(it.target); });
+  });
+  vidros.forEach(function(el){ montar(el); ro.observe(el); });
 })();
 </script>
 
