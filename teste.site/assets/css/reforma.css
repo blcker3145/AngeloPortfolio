@@ -1465,3 +1465,40 @@
 @media (max-width: 1100px){
   .hv-num.vidro-liquido{ border-radius: 16px; }
 }
+
+/* ---------- vidro nos cartoes da direita e na barra ----------
+   Mesma regra do bloco acima: sai o vidro do CSS (fundo, borda,
+   backdrop-filter), senao o elemento vira raiz de fundo. */
+.hv-cartao.vidro-liquido,
+.hv .hero-topo.vidro-liquido{
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+  isolation: auto;
+}
+.hv-cartao.vidro-liquido{ border-radius: 22px; }
+
+/* efeito mais evidente: aro aceso mais largo e mais grosso, reflexo
+   aditivo da luz mais forte, quinas mais acesas. --lg-s, --lg-rim-w
+   e --lg-rim-fade sao copiados pela .lg-cover; o resto vai nela. */
+.vidro-liquido{
+  --lg-s: 1.15;
+  --lg-rim-w: 1.1px;
+  --lg-rim-fade: 3.2px;
+}
+.hv-num.vidro-liquido{ --lg-s: 1; }
+.vidro-liquido + .lg-cover{
+  --lg-spec: .62;
+  --lg-glint-exp: 1.9;
+  --lg-glint-sat: 2.6;
+  --lg-rim-exp: 1.45;
+  --lg-underlay: .05;
+}
+.vidro-liquido{
+  --lg-glint-exp: 1.9;
+  --lg-glint-sat: 2.6;
+  --lg-rim-exp: 1.45;
+}

@@ -3441,7 +3441,7 @@
     <div class="hero-grade hv">
 
     <!-- BARRA: logo, menu e contato num pill só (estética de 15/12/2026) -->
-    <div class="hero-topo">
+    <div class="hero-topo vidro-liquido" data-lg-dark>
       <a href="#" class="hv-marca" aria-label="Angelo Felipe, voltar ao início"><img decoding="async" width="139" height="42" src="teste.site/assets/Icons/Icons-Angelo.site/Vector-4.svg" alt=""></a>
       <nav class="hero-nav" aria-label="Navegação principal">
         <div class="nav-links" id="nav-links">
@@ -3487,7 +3487,7 @@
     <!-- COLUNA DIREITA: texto de apoio, frentes e a operação -->
     <div class="hv-dir">
       <p class="hv-lead">Transforme a forma como sua marca é percebida, comunique valor e atraia clientes que reconhecem o que você realmente vale.</p>
-      <div class="hv-cartao">
+      <div class="hv-cartao vidro-liquido" data-lg-dark>
         <p class="hv-cartao-titulo">Frentes de atuação</p>
         <ul>
           <li><a href="#frentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.8-9 4.8-9-4.8 9-4.8z"/><path d="M3 12.6l9 4.8 9-4.8"/><path d="M3 16.8l9 4.8 9-4.8"/></svg>Identidade visual</a></li>
@@ -3495,7 +3495,7 @@
           <li><a href="#frentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Conteúdo pra redes</a></li>
         </ul>
       </div>
-      <div class="hv-cartao hv-op">
+      <div class="hv-cartao hv-op vidro-liquido" data-lg-dark>
         <strong>7</strong>
         <span>operações<small>por dentro de agência</small></span>
       </div>
@@ -5497,7 +5497,10 @@ document.querySelectorAll('.hero-bg').forEach(function(canvas){
   if(!window.LiquidGlass) return;
   document.querySelectorAll('.vidro-liquido').forEach(function(el){
     var r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 20;
-    window.LiquidGlass.createLiquidGlass(el, { radius: r, blur: 2, promote: false });
+    /* mais evidente que o padrao deles (rim 1.3, blur 2.5,
+       reflexo 2.5): borda que refrata mais larga, quase sem fosco e
+       o entorno espelhado com mais forca */
+    window.LiquidGlass.createLiquidGlass(el, { radius: r, rim: 1.9, blur: 1, saturate: 1.35, reflectStrength: 4.5, promote: false });
   });
 })();
 </script>
