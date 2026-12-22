@@ -3421,7 +3421,7 @@
 <script src="teste.site/assets/js/qualifica.js" defer></script>
 <link href="teste.site/assets/css/animacoes.css" rel="stylesheet">
 <link href="teste.site/assets/css/liquid-glass.css" rel="stylesheet">
-<link href="teste.site/assets/css/reforma.css" rel="stylesheet">
+<link href="teste.site/assets/css/reforma.css?v=2" rel="stylesheet">
 <script src="teste.site/assets/js/animacoes.js" defer></script>
 <!-- Vercel Web Analytics: versão pra HTML puro, sem o pacote npm (que exige
      bundler). Só registra visitas com o site hospedado na Vercel e com o
@@ -3939,7 +3939,7 @@
     <div class="dep-moldura">
       <div class="dep-cabeca">
         <h2 data-anima>Quem recebeu o trabalho, respondeu assim.</h2>
-        <p data-anima>Áudios reais de clientes no WhatsApp. Dá o play. Para preservar quem me contratou, distorci as vozes e só mostro o nome de quem autorizou.</p>
+        <p data-anima>Áudios reais de clientes no WhatsApp. Dá o play. Quem autorizou aparece com nome, foto e voz. Nos outros, borrei o nome e distorci a voz.</p>
       </div>
       <div class="dep-lista">
 
@@ -3947,8 +3947,8 @@
           <div class="wa">
             <div class="wa-topo">
               <svg class="wa-voltar" viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="#aebac1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="wa-foto wa-foto--a"></span>
-              <div class="wa-nome"><b>Ana</b><small>Advogada</small></div>
+              <img class="wa-foto wa-foto--real" loading="lazy" decoding="async" width="160" height="160" src="teste.site/assets/img/depoimentos/ana.webp" alt="Foto de Ana Gaspar">
+              <div class="wa-nome"><b>Ana Gaspar</b><small>Advogada</small></div>
             </div>
             <div class="wa-chat">
               <div class="wa-img">
@@ -3956,13 +3956,13 @@
               </div>
               <span class="wa-data">18/12/2026</span>
               <div class="wa-msg wa-msg--audio" data-audio>
-                <button class="wa-play" type="button" aria-label="Ouvir o áudio da cliente advogada"></button>
+                <button class="wa-play" type="button" aria-label="Ouvir o áudio de Ana Gaspar"></button>
                 <div class="wa-trilha">
-                  <span class="wa-onda" data-onda="29,35,88,45,47,73,45,47,50,72,61,41,59,53,56,60,59,33,44,52,69,47,41,38,50,46,100,68,48,60,51,43,26,68,43,52,77,66,40,71,68,46"></span>
+                  <span class="wa-onda" data-onda="32,46,100,40,50,66,46,62,56,54,58,51,55,53,51,61,60,44,55,53,68,55,47,45,73,53,60,63,58,66,47,49,27,67,56,61,66,53,49,57,71,51"></span>
                   <span class="wa-tempo">0:30</span>
                 </div>
-                <span class="wa-avatar"><span class="wa-foto wa-foto--a"></span><svg viewBox="0 0 24 24" width="14" height="14"><rect x="9" y="3" width="6" height="11" rx="3" fill="#53bdeb"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3" fill="none" stroke="#53bdeb" stroke-width="2" stroke-linecap="round"/></svg></span>
-                <audio preload="none" src="teste.site/assets/audio/depoimento-advogada.mp3"></audio>
+                <span class="wa-avatar"><img class="wa-foto wa-foto--real" loading="lazy" decoding="async" width="160" height="160" src="teste.site/assets/img/depoimentos/ana.webp" alt=""><svg viewBox="0 0 24 24" width="14" height="14"><rect x="9" y="3" width="6" height="11" rx="3" fill="#53bdeb"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3" fill="none" stroke="#53bdeb" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <audio preload="none" src="teste.site/assets/audio/depoimento-ana-gaspar.mp3"></audio>
                 <p class="wa-transcricao"><small>Transcrição</small>“A apresentação ficou muito legal, parabéns, eu adorei. Ficou exatamente do jeito que eu esperava. O design ficou incrível, e aquela parte do ecossistema ficou muito legal. Você deu uma solução super criativa, ao mesmo tempo ficou clean, ficou chamativo, eu amei. Você já pode colocar isso como nosso padrão, esse estilo de apresentação. Ficou extremamente elegante e, ao mesmo tempo, sem deixar de ser criativo. Eu adorei, amei, amei.”</p>
                 <time>17:25</time>
               </div>
@@ -5893,7 +5893,7 @@ document.querySelectorAll('.hero-bg').forEach(function(canvas){
 <script src="teste.site/assets/js/curadoria.js" defer></script>
 <script src="teste.site/assets/js/google-anima.js" defer></script>
 <script src="teste.site/assets/js/ia-anima.js" defer></script>
-<script src="teste.site/assets/js/depoimentos.js" defer></script>
+<script src="teste.site/assets/js/depoimentos.js?v=2" defer></script>
 
 <!-- WhatsApp fixo no celular; some perto do bloco final e do rodapé, que já têm botão -->
 <a class="zap-fixo" href="https://wa.me/5521992268562" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp">

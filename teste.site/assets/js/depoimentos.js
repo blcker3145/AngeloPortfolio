@@ -24,10 +24,22 @@
     bola.className = 'wa-bola';
     onda.appendChild(bola);
 
+    /* as barras tem largura maxima e acabam antes do fim da caixa: a bola
+       anda do comeco da primeira ao fim da ultima barra, nao na caixa toda */
+    function largura(){
+      var u = barras[barras.length - 1];
+      return u.offsetLeft + u.offsetWidth;
+    }
     function pinta(p){
-      var n = Math.round(p * barras.length);
-      barras.forEach(function(b, k){ b.classList.toggle('on', k < n); });
-      bola.style.left = (p * 100) + '%';
+      var x = p * largura();
+      barras.forEach(function(b){ b.classList.toggle('on', b.offsetLeft + b.offsetWidth / 2 <= x && p > 0); });
+      bola.style.left = x + 'px';
+    }
+    /* por quadro enquanto toca: timeupdate vem so ~4x por segundo e a bola pulava */
+    function segue(){
+      if(audio.paused || audio.ended) return;
+      if(audio.duration) pinta(audio.currentTime / audio.duration);
+      requestAnimationFrame(segue);
     }
 
     btn.addEventListener('click', function(){
@@ -39,13 +51,13 @@
     /* clicar na onda pula para aquele ponto */
     onda.addEventListener('click', function(e){
       var r = onda.getBoundingClientRect();
-      var p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      var p = Math.min(1, Math.max(0, (e.clientX - r.left) / largura()));
       var ir = function(){ audio.currentTime = p * audio.duration; pinta(p); };
       if(isNaN(audio.duration)){ audio.addEventListener('loadedmetadata', ir, { once: true }); audio.load(); }
       else ir();
     });
 
-    audio.addEventListener('play', function(){ msg.classList.add('tocando'); btn.setAttribute('aria-label', 'Pausar o áudio'); });
+    audio.addEventListener('play', function(){ msg.classList.add('tocando'); btn.setAttribute('aria-label', 'Pausar o áudio'); segue(); });
     audio.addEventListener('pause', function(){ msg.classList.remove('tocando'); btn.setAttribute('aria-label', 'Ouvir o áudio'); });
     audio.addEventListener('timeupdate', function(){
       if(!audio.duration) return;
