@@ -317,6 +317,8 @@
 
     /* abre em aba nova pra não derrubar o site de quem está no desktop e
        não tem o WhatsApp instalado */
+    /* conversao principal: pedido enviado pro WhatsApp (Vercel Analytics) */
+    if(window.va) window.va('event', { name: 'Pedido enviado', data: { pagina: location.pathname } });
     window.open(url, '_blank', 'noopener');
     telaFinal(url);
   }
@@ -372,4 +374,19 @@
   } else {
     ligar();
   }
+})();
+
+
+/* MEDICAO DOS CLIQUES (Vercel Analytics, eventos personalizados)
+   Mostra no painel da Vercel quais botoes trazem cliente: abrir o
+   formulario, chamar direto no WhatsApp e o envio do pedido (acima).
+   O "onde" e o texto do botao e a pagina, pra comparar os CTAs. */
+(function(){
+  document.addEventListener('click', function(e){
+    if(!window.va) return;
+    var el = e.target.closest('[data-qualifica], a[href*="wa.me"]');
+    if(!el) return;
+    var nome = el.hasAttribute('data-qualifica') ? 'Abriu formulario' : 'Clicou WhatsApp';
+    window.va('event', { name: nome, data: { botao: (el.textContent || '').trim().slice(0, 60), pagina: location.pathname } });
+  }, true);
 })();

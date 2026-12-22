@@ -84,25 +84,11 @@
 
 /* ==========================================================================
    3. FRENTES — a solução, desenhada como alinhamento
-   Ao entrar na tela, cada frente monta: o índice chega, o texto sobe e uma
-   linha de fogo corre da esquerda pra direita fechando o bloco. É o oposto
-   exato da dobra anterior — lá as peças tremiam soltas, aqui elas assentam
+   Ao entrar na tela, cada frente monta: o índice chega e o texto sobe.
+   É o oposto exato da dobra anterior — lá as peças tremiam soltas, aqui elas assentam
    uma embaixo da outra no mesmo padrão.
    ========================================================================== */
 .frente{ position: relative; }
-
-.frente::after{
-  content: "";
-  display: block;
-  position: absolute;
-  left: 0; right: 0; bottom: -1px;
-  height: 2px;
-  background: var(--fogo);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 1s cubic-bezier(.22,.61,.36,1);
-}
-.frente.is-vista::after{ transform: scaleX(1); }
 
 .frente .frente-index,
 .frente .frente-texto,
@@ -179,20 +165,8 @@
   transform: scale(1.25);
 }
 
-/* o cartão da etapa ganha um fio de fogo no topo, desenhado quando ele
-   entra em cena — reforça "cada etapa é uma entrega fechada" */
+/* o fio de fogo no topo do cartao da etapa saiu (pedido do Angelo) */
 .etapa{ overflow: hidden; }
-.etapa::before{
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--fogo);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform .9s cubic-bezier(.22,.61,.36,1);
-}
-.etapa.is-vista::before{ transform: scaleX(1); }
 
 /* ==========================================================================
    5. DECISÃO — o pulso no botão que fecha a página
@@ -249,7 +223,6 @@
   .dor-item.is-active .dor-bar{ animation: none; opacity: 1; transform: none; }
 
   .frente::after,
-  .etapa::before{ transform: scaleX(1); transition: none; }
 
   .frente .frente-index,
   .frente .frente-texto,
@@ -296,359 +269,122 @@
 .etapa-cena *{ animation-play-state: paused; }
 .etapa.is-vista .etapa-cena *{ animation-play-state: running; }
 
-/* ---------- 7.1 "Você me conta o que precisa" — a conversa chegando ---------- */
-.etapa-cena--conversa{
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-}
-.balao{
-  height: 22px;
-  border-radius: 12px 12px 12px 4px;
-  background: #ebe8e2;
-  opacity: 0;
-  animation: balaoEntra 6s cubic-bezier(.22,.61,.36,1) infinite;
-}
-.balao--curto{ width: 58%; }
-/* a resposta dela sai do outro lado e no laranja da marca: é ela falando,
-   e é esse o gesto que a etapa está pedindo */
-.balao--voce{
-  width: 50%;
-  align-self: flex-end;
-  border-radius: 12px 12px 4px 12px;
-  background: var(--fogo);
-  animation-delay: .7s;
-}
-@keyframes balaoEntra{
-  0%      { opacity: 0; transform: translateY(9px) scale(.96); }
-  9%, 74% { opacity: 1; transform: none; }
-  84%,100%{ opacity: 0; transform: translateY(-5px) scale(.98); }
-}
+/* As quatro cenas são miniaturas de interface. O estilo base é sempre o
+   estado FINAL: as animações partem do escondido, então quem pede menos
+   movimento (animation: none) vê a cena completa. Ciclo único de 7s. */
+.etapa-cena{ font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.25; color: #2b2420; }
+.etapa-cena p, .etapa-cena ul{ margin: 0; padding: 0; list-style: none; }
 
-.digitando{
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  width: 52px;
-  height: 22px;
-  padding: 0 12px;
-  box-sizing: border-box;
-  border-radius: 12px 12px 12px 4px;
-  background: #ebe8e2;
-}
-.digitando i{
-  width: 5px; height: 5px;
-  border-radius: 100px;
-  background: #b3ada3;
-  animation: digita 1.3s ease-in-out infinite;
-}
-.digitando i:nth-child(2){ animation-delay: .16s; }
-.digitando i:nth-child(3){ animation-delay: .32s; }
-@keyframes digita{
-  0%,100%{ transform: translateY(0);    opacity: .45; }
-  50%    { transform: translateY(-4px); opacity: 1; }
-}
+.etapa-cena .msg{ width: max-content; max-width: 85%; padding: 8px 12px; border-radius: 14px; white-space: nowrap; }
+.msg--eu{ align-self: flex-end; border-bottom-right-radius: 4px; background: var(--fogo); color: #fff; }
+.msg--ele{ align-self: flex-start; border-bottom-left-radius: 4px; background: #efece6; }
 
-/* ---------- 7.2 "Eu te respondo no WhatsApp" — o aviso chegando ---------- */
-/* montado como uma linha de notificação, não como um ícone solto no meio:
-   ocupa a largura do painel e se lê na hora como "chegou mensagem" */
-.etapa-cena--zap{
-  display: flex;
-  align-items: center;
-}
-.zap-linha{
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-}
-.zap{
-  position: relative;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 100px;
-  background: rgba(255,89,0,.08);
-}
-/* dois anéis defasados dão a sensação de sinal saindo, e não de um ícone
-   que só pisca */
-.zap-halo{
-  position: absolute;
-  inset: 0;
-  border-radius: 100px;
-  border: 1.5px solid rgba(255,89,0,.5);
-  animation: zapPulso 2.6s cubic-bezier(.22,.61,.36,1) infinite;
-}
-.zap-halo--dois{ animation-delay: .9s; }
-@keyframes zapPulso{
-  0%  { transform: scale(.85); opacity: .9; }
-  100%{ transform: scale(1.7); opacity: 0; }
-}
-.zap-glifo{
-  position: relative;
-  width: 24px;
-  height: 24px;
-}
+.m1{ animation: surge1 7s cubic-bezier(.22,1,.36,1) infinite; }
+.m2{ animation: surge2 7s cubic-bezier(.22,1,.36,1) infinite; }
+.m4{ animation: surge4 7s cubic-bezier(.22,1,.36,1) infinite; }
+@keyframes surge1{ 0%,3%  { opacity:0; transform: translateY(12px) scale(.9) } 10%,90%{ opacity:1; transform:none } 96%,100%{ opacity:0; transform:none } }
+@keyframes surge2{ 0%,18% { opacity:0; transform: translateY(12px) scale(.9) } 25%,90%{ opacity:1; transform:none } 96%,100%{ opacity:0; transform:none } }
+@keyframes surge4{ 0%,56% { opacity:0; transform: translateY(12px) scale(.9) } 63%,90%{ opacity:1; transform:none } 96%,100%{ opacity:0; transform:none } }
 
-.zap-texto{
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.zap-l{
-  height: 9px;
-  border-radius: 100px;
-  background: #ebe8e2;
-  opacity: 0;
-  animation: zapLinha 2.6s cubic-bezier(.22,.61,.36,1) infinite;
-}
-.zap-l--1{ width: 72%; }
-.zap-l--2{ width: 46%; animation-delay: .12s; }
-@keyframes zapLinha{
-  0%, 40% { opacity: 0; transform: translateX(-6px); }
-  54%,100%{ opacity: 1; transform: none; }
-}
+.ok{ display:inline-grid; place-items:center; width:16px; height:16px; border-radius:50%; background: var(--fogo); color:#fff; font-size:10px; flex:none; }
+.k1{ animation: marca1 7s cubic-bezier(.34,1.56,.64,1) infinite; }
+.k2{ animation: marca2 7s cubic-bezier(.34,1.56,.64,1) infinite; }
+.k3{ animation: marca3 7s cubic-bezier(.34,1.56,.64,1) infinite; }
+@keyframes marca1{ 0%,42%{ transform:scale(0) } 48%,90%{ transform:scale(1) } 96%,100%{ transform:scale(0) } }
+@keyframes marca2{ 0%,54%{ transform:scale(0) } 60%,90%{ transform:scale(1) } 96%,100%{ transform:scale(0) } }
+@keyframes marca3{ 0%,66%{ transform:scale(0) } 72%,90%{ transform:scale(1) } 96%,100%{ transform:scale(0) } }
 
-.zap-badge{
-  flex: none;
-  display: grid;
-  place-items: center;
-  min-width: 20px; height: 20px;
-  padding: 0 6px;
-  box-sizing: border-box;
-  border-radius: 100px;
-  background: var(--fogo);
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: 11px;
-  line-height: 1;
-  animation: badgePop 2.6s cubic-bezier(.22,.61,.36,1) infinite;
-}
-@keyframes badgePop{
-  0%, 40% { transform: scale(0);    opacity: 0; }
-  54%     { transform: scale(1.2);  opacity: 1; }
-  62%,100%{ transform: scale(1);    opacity: 1; }
-}
+/* 7.1 conversa: as mensagens chegam uma a uma */
+.c-chat{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; gap:6px; height:100%; }
+.digita{ position:absolute; left:0; bottom:4px; display:flex; gap:4px; padding:10px 12px; border-radius:14px 14px 14px 4px; background:#efece6; opacity:0; animation: digitaSome 7s linear infinite; }
+.digita i{ width:5px; height:5px; border-radius:50%; background:#9d958a; animation: pula 1s ease-in-out infinite; }
+.digita i:nth-child(2){ animation-delay:.15s } .digita i:nth-child(3){ animation-delay:.3s }
+@keyframes pula{ 50%{ transform: translateY(-4px) } }
+@keyframes digitaSome{ 0%,33%{ opacity:0 } 37%,53%{ opacity:1 } 56%,100%{ opacity:0 } }
+.c-chat .m4{ min-height:0; }
 
-/* ---------- 7.3 "Alinhamos o projeto" — as peças assentando ---------- */
-.etapa-cena--alinha{
-  display: flex;
-  align-items: center;
-}
-.alinha-pilha{
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  width: 100%;
-  padding-left: 14px;
-}
-.bloco{
-  height: 16px;
-  border-radius: 6px;
-  background: #ebe8e2;
-  transform-origin: left center;
-  animation: alinhaBloco 5.2s cubic-bezier(.22,.61,.36,1) infinite;
-}
-/* cada peça entra torta de um jeito diferente — saindo todas do mesmo
-   ângulo pareceria um bloco só se movendo, não peças desalinhadas */
-.bloco--1{ width: 52%; --dx:  18px; --dr: -3.5deg; }
-.bloco--2{ width: 74%; --dx: -10px; --dr:  2.5deg; animation-delay: .12s; }
-.bloco--3{ width: 40%; --dx:  24px; --dr: -2deg;   animation-delay: .24s; }
-@keyframes alinhaBloco{
-  0%, 16%  { transform: translateX(var(--dx)) rotate(var(--dr)); }
-  44%, 78% { transform: none; }
-  100%     { transform: translateX(var(--dx)) rotate(var(--dr)); }
-}
+/* 7.2 WhatsApp: cabeçalho, resposta e proposta */
+.etapa-cena--zap{ display:flex; flex-direction:column; gap:8px; }
+.c-topo{ display:flex; align-items:center; gap:10px; padding-bottom:8px; border-bottom:1px solid rgba(0,0,0,.07); }
+.c-avatar{ display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background: var(--fogo); color:#fff; font-weight:700; font-size:11px; }
+.c-nome{ flex:1; font-weight:600; }
+.c-nome small{ display:block; font-weight:400; font-size:11px; color:#80766c; }
+.c-badge{ display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background: var(--fogo); color:#fff; font-size:11px; font-weight:700; animation: badge 7s ease infinite; }
+@keyframes badge{ 0%,6%{ transform:scale(0) } 10%{ transform:scale(1.35) } 14%,90%{ transform:scale(1) } 96%,100%{ transform:scale(0) } }
+.c-proposta{ display:flex; gap:8px; }
+.c-proposta span{ flex:1; display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-radius:10px; border:1px solid rgba(0,0,0,.09); font-weight:600; }
+.etapa-cena--zap .m4{ animation-name: surge2; }
 
-/* a guia pisca no instante exato do encaixe — é o vocabulário de quem
-   trabalha em editor de layout, e diz "alinhamento" sem precisar escrever */
-.guia{
-  position: absolute;
-  top: 20px; bottom: 20px;
-  left: 34px;
-  width: 1.5px;
-  background: var(--fogo);
-  opacity: 0;
-  animation: guiaFlash 5.2s ease-in-out infinite;
-}
-@keyframes guiaFlash{
-  0%, 34%  { opacity: 0; }
-  44%, 74% { opacity: 1; }
-  84%,100% { opacity: 0; }
-}
+/* 7.3 alinhamento: peças encaixam na guia com os dois cursores */
+.etapa-cena--alinha{ display:flex; gap:14px; }
+.c-tela{ position:relative; flex:1; min-width:0; border-radius:10px; background:#f5f3ef; }
+.peca{ position:absolute; left:14%; border-radius:6px; transform-origin:left center; }
+.peca--1{ top:12%; height:30%; width:30%; display:grid; place-items:center; background: var(--fogo); color:#fff; font-weight:700; font-size:16px; --dx:34px; --dy:6px; --r:-9deg; }
+.peca--2{ top:52%; height:13%; width:68%; background:#cfc8bd; --dx:-12px; --dy:8px; --r:6deg; }
+.peca--3{ top:72%; height:13%; width:46%; background:#e0dad0; --dx:44px; --dy:-3px; --r:-5deg; }
+.peca{ animation: encaixa 7s cubic-bezier(.22,1,.36,1) infinite; }
+.peca--2{ animation-delay:.12s } .peca--3{ animation-delay:.24s }
+@keyframes encaixa{ 0%,14%{ transform: translate(var(--dx),var(--dy)) rotate(var(--r)) } 34%,90%{ transform:none } 100%{ transform: translate(var(--dx),var(--dy)) rotate(var(--r)) } }
+.guia{ position:absolute; background: var(--laranja-500,#ff5900); animation: guia 7s ease infinite; }
+.guia--v{ left:14%; top:4px; bottom:4px; width:1px; }
+.guia--h{ left:4px; right:4px; top:46%; height:1px; }
+@keyframes guia{ 0%,26%{ opacity:0 } 34%,62%{ opacity:1 } 72%,100%{ opacity:0 } }
+.mao{ position:absolute; padding:3px 8px; border-radius:2px 10px 10px 10px; font-size:10px; font-weight:700; color:#fff; white-space:nowrap; }
+.mao--voce{ right:8%; top:14%; background:#2b2420; animation: maoVoce 7s ease-in-out infinite; }
+.mao--eu{ right:20%; bottom:8%; background: var(--fogo); animation: maoEu 7s ease-in-out infinite; }
+@keyframes maoVoce{ 0%,10%{ transform: translate(30px,-10px) } 32%{ transform: translate(-46px,4px) } 55%,100%{ transform:none } }
+@keyframes maoEu{ 0%,16%{ transform: translate(40px,16px) } 40%{ transform: translate(-30px,-22px) } 66%,100%{ transform:none } }
+.c-lista{ display:flex; flex-direction:column; justify-content:center; gap:9px; flex:none; font-weight:600; }
+.c-lista li{ display:flex; align-items:center; gap:7px; }
 
-/* ---------- 7.4 "Você recebe pronto" — a entrega saindo ---------- */
-.etapa-cena--entrega{
-  display: flex;
-  align-items: center;
-}
-.entrega-trilho{
-  position: relative;
-  /* largura fixa e centrada: com a distancia conhecida em px, o pacote
-     anda por transform (composto pela GPU) em vez de left, que forcava
-     recalculo de layout a cada quadro */
-  --percurso: 158px;
-  width: 236px;
-  max-width: 100%;
-  height: 44px;
-  margin: 0 auto;
-}
-.rota{
-  position: absolute;
-  left: 4px; right: 52px;
-  top: 50%;
-  border-top: 1.5px dashed rgba(0,0,0,.14);
-}
-.pacote{
-  position: absolute;
-  top: 50%;
-  left: 4px;
-  width: 26px; height: 21px;
-  margin-top: -11px;
-  border-radius: 5px;
-  background: var(--fogo);
-  box-shadow: 0 5px 12px rgba(255,89,0,.3);
-  animation: entregaAnda 4.6s cubic-bezier(.5,0,.2,1) infinite;
-  will-change: transform;
-}
-/* a fita do pacote, pra ler como caixa e não como retângulo */
-.pacote::before{
-  content: "";
-  position: absolute;
-  left: 50%; top: 0; bottom: 0;
-  width: 2px;
-  transform: translateX(-50%);
-  background: rgba(255,255,255,.55);
-}
-/* anima left em vez de translateX: a largura do cartão muda entre desktop,
-   tablet e celular, e a porcentagem acompanha sozinha */
-@keyframes entregaAnda{
-  0%,  6%  { opacity: 1; transform: translateX(0)     scale(1); }
-  58%      { opacity: 1; transform: translateX(var(--percurso)) scale(1); }
-  70%,100% { opacity: 0; transform: translateX(var(--percurso)) scale(.55); }
-}
-
-.destino{
-  position: absolute;
-  top: 50%; right: 4px;
-  width: 38px; height: 30px;
-  margin-top: -15px;
-  border: 2px solid #d8d3ca;
-  border-top-color: transparent;
-  border-radius: 3px 3px 8px 8px;
-}
-.entregue{
-  position: absolute;
-  top: 50%; right: 15px;
-  margin-top: -32px;
-  color: #ff5900;
-  font-family: 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 1;
-  opacity: 0;
-  animation: entreguePop 4.6s cubic-bezier(.22,.61,.36,1) infinite;
-}
-@keyframes entreguePop{
-  0%,  58% { opacity: 0; transform: translateY(6px) scale(.7); }
-  68%      { opacity: 1; transform: translateY(0) scale(1.15); }
-  76%, 88% { opacity: 1; transform: translateY(0) scale(1); }
-  96%,100% { opacity: 0; transform: translateY(-4px) scale(1); }
-}
-
-/* ---------- cartões menores: a cena encolhe junto ---------- */
-@media (max-width: 1100px){
-  .etapa-cena{ height: 112px; padding: 16px; border-radius: 14px; }
-  .etapa-cena--conversa{ gap: 9px; }
-  .balao, .digitando{ height: 18px; }
-  .zap{ width: 38px; height: 38px; }
-  .zap-glifo{ width: 21px; height: 21px; }
-  .zap-linha{ gap: 12px; }
-  .alinha-pilha{ gap: 10px; padding-left: 12px; }
-  .bloco{ height: 13px; }
-  .guia{ top: 16px; bottom: 16px; left: 28px; }
-  .entrega-trilho{ --percurso: 136px; width: 212px; height: 36px; }
-}
+/* 7.4 entrega: os arquivos chegam, carregam e ganham o visto */
+.etapa-cena--entrega{ display:flex; flex-direction:column; justify-content:center; gap:7px; }
+.c-arq{ display:flex; align-items:center; gap:10px; padding:6px 10px; border-radius:10px; border:1px solid rgba(0,0,0,.08); }
+.c-tipo{ flex:none; width:36px; padding:4px 0; border-radius:6px; background:#2b2420; color:#fff; font-size:10px; font-weight:700; text-align:center; }
+.c-arq-nome{ flex:1; font-weight:600; }
+.c-arq-nome i{ display:block; height:3px; margin-top:4px; border-radius:3px; background: var(--fogo); transform-origin:left; }
+.a1{ animation: arq1 7s cubic-bezier(.22,1,.36,1) infinite; }
+.a2{ animation: arq2 7s cubic-bezier(.22,1,.36,1) infinite; }
+.a3{ animation: arq3 7s cubic-bezier(.22,1,.36,1) infinite; }
+.a1 i{ animation: carga1 7s ease-in-out infinite; }
+.a2 i{ animation: carga2 7s ease-in-out infinite; }
+.a3 i{ animation: carga3 7s ease-in-out infinite; }
+@keyframes arq1{ 0%,4% { opacity:0; transform: translateX(-24px) } 12%,90%{ opacity:1; transform:none } 96%,100%{ opacity:0 } }
+@keyframes arq2{ 0%,16%{ opacity:0; transform: translateX(-24px) } 24%,90%{ opacity:1; transform:none } 96%,100%{ opacity:0 } }
+@keyframes arq3{ 0%,28%{ opacity:0; transform: translateX(-24px) } 36%,90%{ opacity:1; transform:none } 96%,100%{ opacity:0 } }
+@keyframes carga1{ 0%,12%{ transform:scaleX(0) } 44%,100%{ transform:scaleX(1) } }
+@keyframes carga2{ 0%,24%{ transform:scaleX(0) } 56%,100%{ transform:scaleX(1) } }
+@keyframes carga3{ 0%,36%{ transform:scaleX(0) } 68%,100%{ transform:scaleX(1) } }
 
 @media (prefers-reduced-motion: reduce){
-  /* estado final legível, sem nenhum loop */
   .etapa-cena *{ animation: none !important; }
-  .balao, .zap-l{ opacity: 1; transform: none; }
-  .zap-halo{ opacity: 0; }
-  .zap-badge{ opacity: 1; transform: none; }
-  .bloco{ transform: none; }
-  .guia{ opacity: 1; }
-  .pacote{ left: 68%; opacity: 1; }
-  .entregue{ opacity: 1; transform: none; }
+  .digita{ display:none; }
 }
 
 /* ==========================================================================
-   8. ESPAÇO PRA CENA — o cartão cresce pra caber a ilustração
-
-   O cartão do Método tem altura fixa (os quatro ficam sobrepostos no mesmo
-   slot, então todos precisam medir igual). Essa altura foi calculada quando
-   o cartão só tinha texto — com a cena somada, o conteúdo passava do fundo
-   e o overflow:hidden do cartão cortava a ilustração pela metade.
-
-   Aqui o slot cresce o suficiente pra caber texto + cena com folga, em cada
-   breakpoint. As contas, pra quem for mexer depois:
-
-   DESKTOP  420 = 74 (padding 44+30) + 84 (3 gaps de 28) + 105 (texto, pior
-                  caso de 3 linhas) + 132 (cena) + folga
-   CELULAR  320 = 48 (padding 24+24) + 24 (3 gaps de 8) + 122 (texto, pior
-                  caso) + 100 (cena) + folga
-
-   No tablet o slot é `height: auto` (grade 2×2 estática), então cresce
-   sozinho e não entra na conta.
+   8. ESPAÇO PRA CENA
+   Os quatro cartões ficam sobrepostos no mesmo slot, então a altura dele
+   precisa caber texto + cena: 460 no desktop (cena de 170) e 360 no celular
+   (cena de 136). No tablet a altura é automática (grade 2x2).
    ========================================================================== */
-.pedido-etapas{ height: 420px; }
+.pedido-etapas{ height: 460px; }
+.etapa-cena{ height: 170px; padding: 14px; }
 
-.etapa-cena{
-  height: 132px;
-  padding: 18px;
-}
-
-/* ---------- tablet: cartão de altura automática, cena mais baixa ---------- */
-@media (max-width: 1100px){
-  .etapa-cena{ height: 116px; padding: 16px; }
-}
-
-/* ---------- celular: cartão estreito, tudo mais compacto ---------- */
 @media (max-width: 640px){
-  .pedido-etapas{ height: 320px; }
-
-  .etapa-cena{
-    height: 100px;
-    padding: 14px;
-    border-radius: 12px;
-  }
-  .etapa-cena--conversa{ gap: 8px; }
-  .balao, .digitando{ height: 16px; border-radius: 9px 9px 9px 3px; }
-  .balao--voce{ border-radius: 9px 9px 3px 9px; }
-  .digitando{ width: 44px; padding: 0 10px; gap: 4px; }
-
-  .zap-linha{ gap: 10px; }
-  .zap{ width: 34px; height: 34px; }
-  .zap-glifo{ width: 19px; height: 19px; }
-  .zap-texto{ gap: 6px; }
-  .zap-l{ height: 8px; }
-  .zap-badge{ min-width: 18px; height: 18px; font-size: 10px; }
-
-  .alinha-pilha{ gap: 8px; padding-left: 10px; }
-  .bloco{ height: 12px; border-radius: 5px; }
-  .guia{ top: 14px; bottom: 14px; left: 24px; }
-
-  .entrega-trilho{ --percurso: 124px; width: 188px; height: 32px; }
-  .pacote{ width: 22px; height: 18px; margin-top: -9px; }
-  .destino{ width: 32px; height: 25px; margin-top: -13px; right: 2px; }
-  .rota{ right: 44px; }
-  .entregue{ font-size: 14px; margin-top: -27px; right: 12px; }
+  .pedido-etapas{ height: 360px; }
+  .etapa-cena{ height: 136px; padding: 10px; border-radius: 12px; font-size: 11px; }
+  .etapa-cena .msg{ padding: 5px 9px; }
+  .c-chat{ gap: 4px; }
+  .etapa-cena--zap{ gap: 5px; }
+  .c-topo{ padding-bottom: 5px; }
+  .c-avatar{ width: 24px; height: 24px; font-size: 10px; }
+  .c-nome small{ font-size: 10px; }
+  .c-proposta span{ padding: 4px 9px; }
+  .etapa-cena--alinha{ gap: 8px; }
+  .c-lista{ gap: 7px; }
+  .etapa-cena--entrega{ gap: 5px; }
+  .c-arq{ padding: 4px 8px; }
+  .c-arq-nome i{ margin-top: 2px; }
 }
 
 /* ==========================================================================

@@ -4,6 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Designer gráfico no Rio de Janeiro. Identidade visual, sites e conteúdo para redes sociais que fazem sua marca parecer tão profissional quanto ela é.">
+<!-- previa do link no WhatsApp, Instagram, LinkedIn e Google -->
+<link rel="canonical" href="https://angelo-portfolio-tan.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Angelo Felipe">
+<meta property="og:title" content="Designer gráfico no Rio de Janeiro: sites e identidade | Angelo Felipe">
+<meta property="og:description" content="Designer gráfico no Rio de Janeiro. Identidade visual, sites e conteúdo para redes sociais que fazem sua marca parecer tão profissional quanto ela é.">
+<meta property="og:url" content="https://angelo-portfolio-tan.vercel.app/">
+<meta property="og:image" content="https://angelo-portfolio-tan.vercel.app/teste.site/assets/img/og-angelo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angelo Felipe, designer. Design que faz sua empresa ser escolhida primeiro.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- dados estruturados: o Google entende quem e, o que faz e onde atende -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Angelo Felipe Design",
+  "description": "Identidade visual, sites e conteúdo para redes sociais.",
+  "url": "https://angelo-portfolio-tan.vercel.app/",
+  "image": "https://angelo-portfolio-tan.vercel.app/teste.site/assets/img/og-angelo.jpg",
+  "telephone": "+55-21-99226-8562",
+  "address": { "@type": "PostalAddress", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR" },
+  "areaServed": { "@type": "Country", "name": "Brasil" },
+  "founder": { "@type": "Person", "name": "Angelo Felipe", "jobTitle": "Designer gráfico digital", "sameAs": ["https://www.behance.net/FanzeDesign"] },
+  "sameAs": ["https://www.behance.net/FanzeDesign"],
+  "knowsAbout": ["Identidade visual", "Criação de sites", "Landing page", "Social media"]
+}
+</script>
 <!-- favicon: o .ico cobre navegador antigo e quem pede /favicon.ico direto;
      o .svg fica nítido em qualquer densidade; o apple-touch-icon é o atalho
      na tela inicial do iPhone (quadrado cheio, o iOS arredonda sozinho) -->
@@ -11,7 +41,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
-<title>Angelo Felipe — Design</title>
+<title>Designer gráfico no Rio de Janeiro: sites e identidade | Angelo Felipe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Inter:wght@300;400;500;600;700&display=swap">
@@ -148,11 +178,15 @@
     border-radius: 100px;
     padding: 13px 40px;
     margin-bottom: 20px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.015) 100%);
-    border: 1px solid rgba(255,255,255,0.14);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 24px rgba(0,0,0,0.35);
+    background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 48%, rgba(255,255,255,0.07) 100%);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(22px) saturate(1.8);
+    -webkit-backdrop-filter: blur(22px) saturate(1.8);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.45),
+      inset 0 0 0 1px rgba(255,255,255,0.05),
+      inset 0 -10px 24px rgba(255,255,255,0.05),
+      0 12px 34px rgba(0,0,0,0.42);
     overflow: hidden;
     transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
   }
@@ -162,7 +196,9 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(160px 100px at 15% 0%, rgba(255,255,255,0.12), transparent 70%);
+    background:
+      radial-gradient(180px 120px at 12% -10%, rgba(255,255,255,0.22), transparent 70%),
+      linear-gradient(180deg, rgba(255,255,255,0.10), transparent 30%);
     pointer-events: none;
   }
 
@@ -206,6 +242,8 @@
     font-size: 12px;
     color: var(--neutro-100);
     white-space: nowrap;
+    position: relative;
+    isolation: isolate;
   }
 
   .nav-links a{
@@ -216,6 +254,41 @@
 
   .nav-links a:hover{
     color: var(--laranja-400);
+  }
+
+  /* indicador único de hover: um só pill de vidro que desliza entre os
+     itens com mola e se deforma como líquido no caminho (Motion). O JS
+     cria o elemento e só no desktop; o pill fica ATRÁS do texto. */
+  .nav-ind{
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 28px;
+    width: 0;
+    border-radius: 100px;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(0, -50%);
+    transform-origin: center;
+    will-change: transform, width;
+    background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.05) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.5),
+      inset 0 -1px 2px rgba(255,255,255,0.12),
+      inset 0 0 0 1px rgba(255,255,255,0.08),
+      0 4px 12px rgba(0,0,0,0.25);
+    transition: opacity .22s ease;
+  }
+
+  .nav-ind.is-on{ opacity: 1; }
+
+  .header-wrap--claro .nav-ind{
+    background: linear-gradient(180deg, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.03) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.7),
+      inset 0 0 0 1px rgba(0,0,0,0.06),
+      0 4px 12px rgba(0,0,0,0.12);
   }
 
   /* elementos que só existem nos layouts mobile e/ou tablet — ficam
@@ -288,49 +361,6 @@
 
   @media (prefers-reduced-motion: reduce){
     .nav, .badge, .badge span, .btn-secondary{ transition: none; }
-  }
-
-  /* =========================================
-     CURSOR FOLLOWER · rastro de luz
-
-     Um ponto pequeno de luz com cauda, POR CIMA do ponteiro normal do
-     sistema — não substitui o cursor, só acompanha ele.
-
-     São vários pontinhos numa corrente: o primeiro persegue o cursor e
-     cada um dos outros persegue o ANTERIOR, nunca o cursor. O atraso
-     vai se acumulando ao longo da corrente e é isso que desenha o
-     rastro — sem precisar guardar histórico de posições.
-
-     Cada ponto encolhe e apaga conforme se afasta da cabeça (tamanho e
-     opacidade vêm inline do JS, calculados pela posição na corrente).
-
-     Sem `mix-blend-mode`: `screen` faria um brilho lindo nas dobras
-     escuras mas sumiria por completo nas duas claras (Método e
-     Perguntas). Com o degradê radial saindo de um miolo quase branco
-     pro laranja, a luz lê nas duas.
-  ========================================= */
-  .cursor-trail{
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;   /* nunca rouba clique nem hover de nada */
-    opacity: 0;
-    transition: opacity .4s ease;
-  }
-
-  .cursor-trail.is-visivel{ opacity: 1; }
-
-  .cursor-trail i{
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle,
-      rgba(255,214,170,.95) 0%,
-      rgba(255,140,50,.75) 30%,
-      rgba(255,89,0,.35) 55%,
-      rgba(255,89,0,0) 72%);
-    will-change: transform;
   }
 
   /* HERO CONTENT */
@@ -2844,9 +2874,6 @@
     }
 
     .rodape-social img{ display: block; height: 20px; width: auto; }
-
-    /* ---------- o rastro do cursor não faz sentido em touch ---------- */
-    .cursor-trail{ display: none; }
   }
 
   /* =====================================================================
@@ -3403,18 +3430,16 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<link href="teste.site/assets/css/navbar.css" rel="stylesheet">
 </head>
 <body>
 
   <!-- Barra condensada: o menu agora mora dentro da hero, entao esta
        barra e o que devolve navegacao e contato pro resto da pagina.
        Ela so entra em cena quando a hero sai, e e aqui que a logo mora. -->
-  <div class="header-wrap header-wrap--fixa" id="barra-fixa">
-    <nav class="nav">
-      <div class="badge">
-        <img class="badge-icone" width="41" height="34" decoding="async" src="teste.site/assets/Icons/Icons-Angelo.site/marca-a.svg" alt="Angelo Felipe">
-        <span>Angelo Felipe</span>
-      </div>
+  <div class="header-wrap header-wrap--fixa bt" id="barra-fixa">
+    <div class="bt-pill vidro-liquido" data-lg-dark>
+      <a href="#" class="bt-marca" aria-label="Angelo Felipe, início"><img decoding="async" width="139" height="42" src="teste.site/assets/Icons/Icons-Angelo.site/Vector-4.svg" alt=""></a>
       <div class="nav-links" id="nav-links-fixo">
         <a href="#trabalho">Trabalho</a>
         <a href="#frentes">Frentes</a>
@@ -3423,12 +3448,10 @@
         <a href="precos.html">Tabela de preços</a>
       </div>
       <a href="#" class="btn-secondary" data-qualifica>Entrar em contato</a>
-      <!-- só aparece no mobile; abre/fecha a .nav-links, que no desktop
-           já está sempre visível -->
-      <button class="nav-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links-fixo">
+      <button class="bt-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links-fixo">
         <span></span><span></span><span></span>
       </button>
-    </nav>
+    </div>
   </div>
 
   <main id="conteudo">
@@ -3470,7 +3493,7 @@
     <!-- COLUNA ESQUERDA: selo, título, botões e dois números -->
     <div class="hv-esq">
       <p class="hv-selo"><span aria-hidden="true"></span>Design gráfico digital</p>
-      <h1 class="hv-titulo"><span>Seu projeto</span> <span>precisa estar</span> <span>alinhado com</span> <em>seu propósito</em></h1>
+      <h1 class="hv-titulo"><span>Design que faz</span> <span>sua empresa</span> <span>ser escolhida</span> <em>primeiro</em></h1>
       <div class="hv-ctas">
         <a href="#" class="btn-primary" data-qualifica>
           Solicitar orçamento
@@ -3480,13 +3503,22 @@
       </div>
       <div class="hv-numeros">
         <div class="hv-num hv-num--claro vidro-liquido"><strong>Desde 2022</strong><span>no design</span></div>
-        <div class="hv-num vidro-liquido" data-lg-dark><strong>40 a 60</strong><span>criativos por dia útil</span></div>
+        <div class="hv-num hv-apps vidro-liquido" data-lg-dark>
+          <ul aria-label="Ferramentas: Photoshop, Figma e Claude">
+            <li title="Photoshop"><b aria-hidden="true">Ps</b></li>
+            <li title="Figma"><svg aria-hidden="true" width="17" height="26" viewBox="0 0 9.33342 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.57546 0C1.14804 0 4.179e-05 1.19758 4.179e-05 2.66467C4.179e-05 3.55658 0.424709 4.34875 1.07746 4.83233C0.740936 5.08429 0.468171 5.41163 0.281058 5.78808C0.0939457 6.16454 -0.00230166 6.57962 4.179e-05 7C4.179e-05 7.8925 0.424709 8.68408 1.07746 9.16767C0.740936 9.41962 0.468171 9.74696 0.281058 10.1234C0.0939457 10.4999 -0.00230166 10.9149 4.179e-05 11.3353C4.179e-05 12.8024 1.14804 14 2.57546 14C4.00287 14 5.15087 12.8024 5.15087 11.3353V9.0825C5.60181 9.45893 6.17055 9.66517 6.75796 9.66525C8.18537 9.66467 9.33338 8.46708 9.33338 7C9.33572 6.57962 9.23947 6.16454 9.05236 5.78808C8.86525 5.41163 8.59248 5.08429 8.25596 4.83233C8.59248 4.58038 8.86525 4.25304 9.05236 3.87658C9.23947 3.50013 9.33572 3.08505 9.33338 2.66467C9.33338 1.19758 8.18537 0 6.75796 0H2.57546ZM0.967792 2.66467C0.967792 1.73658 1.69229 0.993417 2.57546 0.993417H4.18254V4.33592H2.57546C1.69229 4.33592 0.967792 3.59217 0.967792 2.66467ZM6.75796 4.33533H5.15087V0.992833H6.75796C7.64171 0.992833 8.36562 1.73658 8.36562 2.66467C8.36562 3.59217 7.64171 4.33533 6.75796 4.33533ZM0.968375 7C0.968375 6.0725 1.69288 5.32875 2.57604 5.32875H4.18312V8.67125H2.57546C1.69171 8.67125 0.968375 7.9275 0.968375 7ZM5.15029 7C5.15029 6.0725 5.87479 5.32875 6.75796 5.32875C7.64171 5.32875 8.36562 6.07192 8.36562 7C8.36562 7.9275 7.64171 8.67125 6.75796 8.67125C5.87421 8.67125 5.15029 7.9275 5.15029 7ZM0.968375 11.3353C0.968375 10.4078 1.69288 9.66467 2.57604 9.66467H4.18312V11.3353C4.18312 12.2634 3.45979 13.0066 2.57604 13.0066C1.69229 13.0066 0.968375 12.2634 0.968375 11.3353Z" fill="currentColor"/>
+              </svg></li>
+            <li title="Claude"><svg aria-hidden="true" width="30" height="30" viewBox="9.5 9.5 17 17" fill="currentColor"><path d="M13.5885 20.1463L16.3406 18.6016L16.3867 18.4674L16.3401 18.3928H16.2059L15.7451 18.3648L14.173 18.3222L12.8097 18.2656L11.4885 18.1944L11.156 18.1239L10.8439 17.7132L10.876 17.5073L11.156 17.32L11.5556 17.355L12.4411 17.4157L13.7693 17.5073L14.7324 17.5644L16.1598 17.7132H16.3867L16.4182 17.621L16.3406 17.5644L16.2806 17.5073L14.9062 16.5763L13.4187 15.5916L12.6394 15.0246L12.2182 14.7382L12.0053 14.4687L11.9131 13.8807L12.2958 13.4595L12.8091 13.4945L12.9398 13.5301L13.4607 13.9303L14.5726 14.7913L16.0251 15.8605L16.2374 16.0379L16.3226 15.9772L16.3331 15.9352L16.2374 15.7754L15.4476 14.3485L14.6046 12.896L14.229 12.294L14.1298 11.9329C14.0924 11.7942 14.0722 11.6514 14.0697 11.5077L14.5061 10.9162L14.747 10.8386L15.3274 10.9168L15.5724 11.1291L15.9335 11.9545L16.5174 13.2536L17.4245 15.0211L17.6899 15.5449L17.8316 16.0303L17.8841 16.179H17.9769V16.0944L18.051 15.0993L18.1892 13.8772L18.3234 12.3051L18.3701 11.8618L18.5894 11.3309L19.0251 11.0439L19.3652 11.2073L19.6452 11.6069L19.6061 11.8659L19.4393 12.9456L19.1138 14.639L18.9009 15.7719H19.0251L19.1669 15.6307L19.7403 14.8689L20.704 13.6649L21.1286 13.1865L21.6245 12.6592L21.9436 12.4078H22.5456L22.9883 13.0664L22.79 13.7465L22.1699 14.5323L21.6566 15.1984L20.9198 16.1901L20.459 16.9834L20.5021 17.0476L20.6118 17.0359L22.2761 16.6824L23.1756 16.5191L24.2489 16.3354L24.7342 16.5617L24.7867 16.7921L24.596 17.2629L23.4486 17.5464L22.1028 17.8159L20.0985 18.2901L20.0734 18.3076L20.102 18.3432L21.005 18.4284L21.3911 18.4494H22.3361L24.0966 18.5806L24.5575 18.8851L24.8334 19.2573L24.7867 19.5402L24.0791 19.9019L23.1225 19.6749L20.8912 19.1441L20.1271 18.9522H20.0203V19.0164L20.6579 19.6394L21.8263 20.6952L23.2893 22.0544L23.3634 22.3915L23.1761 22.6569L22.9778 22.6284L21.6921 21.6618L21.1963 21.226L20.0734 20.281H19.9993V20.3802L20.2577 20.7588L21.6245 22.8127L21.6956 23.4427L21.5965 23.6486L21.2424 23.7729L20.8527 23.7017L20.0524 22.5794L19.227 21.3147L18.5614 20.1813L18.4797 20.2279L18.0866 24.4594L17.9022 24.6753L17.4776 24.8386L17.1235 24.5697L16.9356 24.1339L17.1235 23.2729L17.3498 22.1506L17.5341 21.2581L17.7004 20.1498L17.7996 19.7811L17.7926 19.7566L17.7109 19.7671L16.8756 20.9145L15.6039 22.6324L14.5982 23.7087L14.3573 23.8044L13.9396 23.5885L13.9781 23.2024L14.2121 22.8588L15.6039 21.0878L16.4433 19.9899L16.9852 19.3564L16.9817 19.2643H16.9496L13.2525 21.6653L12.5933 21.7504L12.3104 21.4844L12.3454 21.0493L12.4801 20.9075L13.5926 20.1422L13.5885 20.1463Z"/></svg></li>
+          </ul>
+          <span>ferramentas que uso</span>
+        </div>
       </div>
     </div>
 
     <!-- COLUNA DIREITA: texto de apoio, frentes e a operação -->
     <div class="hv-dir">
-      <p class="hv-lead">Transforme a forma como sua marca é percebida, comunique valor e atraia clientes que reconhecem o que você realmente vale.</p>
+      <p class="hv-lead">Site, identidade visual e conteúdo para negócios que querem parecer do tamanho que são e transformar quem pesquisa em cliente no WhatsApp.</p>
       <div class="hv-cartao vidro-liquido" data-lg-dark>
         <p class="hv-cartao-titulo">Frentes de atuação</p>
         <ul>
@@ -3505,43 +3537,470 @@
    </div><!-- /.hero-moldura -->
   </section>
 
-  <section class="stats-section">
-    <div class="stats">
-      <!-- o data-num alimenta a versão em texto do número, que substitui
-           o canvas de partículas no mobile -->
-      <div class="stat" data-num="+2.500">
-        <canvas class="stat-num-canvas" data-text="+2.500" data-font-size="120"></canvas>
-        <p>peças entregues</p>
+  <section class="curadoria-section" id="curadoria">
+    <div class="curadoria-moldura">
+      <div class="curadoria-topo" data-anima>
+        <p class="cur-kicker">Método de execução</p>
+        <h2>Por que o meu design é diferente.</h2>
+        <p>Design bonito que não traz cliente é custo. Cada peça que eu entrego tem um motivo pra estar do jeito que está.</p>
       </div>
-      <div class="stat" data-num="+27.172">
-        <canvas class="stat-num-canvas" data-text="27.172" data-font-size="120"></canvas>
-        <p>views no Behance</p>
+      <div class="curadoria-grade">
+        <article class="cur-item" data-anima>
+          <p class="cur-dor">“Posto e ninguém entende o que eu vendo.”</p>
+          <h3>O que aparece primeiro</h3>
+          <p>Eu defino o que o olho lê primeiro, depois e por último. A oferta aparece antes do enfeite.</p>
+        </article>
+        <article class="cur-item" data-anima>
+          <p class="cur-dor">“Fica tudo apertado, com cara de amador.”</p>
+          <h3>Cada coisa no seu lugar</h3>
+          <p>Nada é colocado no olhômetro. Alinhamento e espaços são medidos em cada peça.</p>
+        </article>
+        <article class="cur-item" data-anima>
+          <p class="cur-dor">“Cada post parece de uma empresa diferente.”</p>
+          <h3>Sua marca reconhecida</h3>
+          <p>Cor, fonte e estilo seguem um padrão, pra reconhecerem sua marca antes de ler o nome.</p>
+        </article>
+        <article class="cur-item" data-anima>
+          <p class="cur-dor">“É bonito, mas não conversa com meu cliente.”</p>
+          <h3>Falando com seu cliente</h3>
+          <p>Antes de desenhar eu entendo quem compra de você e monto a peça pra essa pessoa.</p>
+        </article>
+        <article class="cur-item" data-anima>
+          <p class="cur-dor">“Recebi o arquivo e não consigo usar.”</p>
+          <h3>Você recebe e já usa</h3>
+          <p>Formatos certos, prontos pra publicar, com os editáveis inclusos.</p>
+        </article>
+        <article class="cur-item" data-anima>
+          <p class="cur-dor">“Não sei quanto custa nem quando chega.”</p>
+          <h3>Prazo e valor claros</h3>
+          <p>Prazo e valor certos pro seu caso, combinados antes de começar.</p>
+        </article>
+      </div>
+      <a href="#" class="btn-primary" data-qualifica>
+        Quero um design assim
+        <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg?v=2" alt="">
+      </a>
+    </div>
+  </section>
+
+  <section class="proj-section" id="trabalho">
+    <div class="proj-inner">
+
+      <div class="proj-header">
+        <h2>Sites e Landing Pages</h2>
+        <p>Identidade · Landing page · Site institucional · Social media</p>
+        <!-- só existe no tablet, onde o cabeçalho vira uma linha com
+             esse rótulo alinhado à direita -->
+        <span class="proj-tag-tablet">Projetos em destaque</span>
+      </div>
+
+      <div class="google-bloco">
+        <div class="google-cabeca">
+          <h3>Te pesquisam. Quem aparece é o seu concorrente.</h3>
+          <div class="google-cabeca-txt">
+            <p class="google-forte">Quem não aparece entre os primeiros quase não é visto. O cliente escolhe ali mesmo, sem descer a página.</p>
+            <p>Antes de chamar no WhatsApp, a pessoa pesquisa, compara nota, fotos e site, e decide em poucos segundos. Se a sua empresa fica lá embaixo, ou aparece sem site, a decisão já foi tomada.</p>
+          </div>
+        </div>
+
+        <div class="google-tela" aria-hidden="true">
+          <div class="g-busca">
+            <span class="g-q">barbearia</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6 6 18" stroke="#bdc1c6" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="#bdc1c6" stroke-width="2"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="#bdc1c6" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="g-abas"><span>Modo IA</span><span class="ativa">Tudo</span><span>Imagens</span><span>Maps</span><span>Notícias</span></div>
+          <div class="g-filtros"><span>Perto de você</span><span>Abertos agora</span><span>Bem avaliados</span></div>
+
+          <p class="g-tit">Empresas</p>
+          <div class="g-corpo">
+            <div class="g-lista">
+              <div class="g-local">
+                <div class="g-info">
+                  <b>Barbearia Concorrente</b>
+                  <span>5,0 <i class="g-est">★★★★★</i> (163) · Barbearia</span>
+                  <span><em>Aberto</em> · Fecha 19:00</span>
+                  <span class="g-rev">“Superou as expectativas.”</span>
+                </div>
+                <div class="g-botoes">
+                  <span><i class="g-ic g-ic--agenda"></i>Agendar</span>
+                  <span><i class="g-ic g-ic--site"></i>Site</span>
+                  <span><i class="g-ic g-ic--rota"></i>Rotas</span>
+                </div>
+              </div>
+              <div class="g-local">
+                <div class="g-info">
+                  <b>Outra Barbearia</b>
+                  <span>4,9 <i class="g-est">★★★★★</i> (184) · Barbearia</span>
+                  <span><em>Aberto</em> · Fecha 19:00</span>
+                  <span class="g-rev">“Ambiente agradável e organizado.”</span>
+                </div>
+                <div class="g-botoes">
+                  <span><i class="g-ic g-ic--site"></i>Site</span>
+                  <span><i class="g-ic g-ic--rota"></i>Rotas</span>
+                </div>
+              </div>
+              <div class="g-local g-local--voce">
+                <span class="g-selo">Sua empresa, aqui embaixo</span>
+                <div class="g-info">
+                  <b>Sua Barbearia</b>
+                  <span class="g-v-nota">4,2 <i class="g-est">★★★★<s>★</s></i> (6) · Barbearia</span>
+                  <span class="g-v-hora">Horário não informado</span>
+                  <span class="g-rev g-v-rev">Sem fotos, sem site.</span>
+                </div>
+                <div class="g-botoes">
+                  <span class="g-novo"><i class="g-ic g-ic--agenda"></i>Agendar</span>
+                  <span class="g-novo g-v-site"><i class="g-ic g-ic--site"></i>Site</span>
+                  <span><i class="g-ic g-ic--rota"></i>Rotas</span>
+                </div>
+              </div>
+            </div>
+            <div class="g-mapa">
+              <i class="g-rua r1"></i><i class="g-rua r2"></i><i class="g-rua r3"></i><i class="g-rua r4"></i><i class="g-rua r5"></i>
+              <i class="g-pin p1"></i><i class="g-pin p2"></i><i class="g-pin p3"></i>
+              <i class="g-ponto"></i><i class="g-pin g-pin--voce"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="google-dados">
+          <div class="g-dado">
+            <b>79%</b>
+            <p>dos brasileiros pesquisam antes de comprar.</p>
+            <small>Fonte: PwC, pesquisa com consumidores, 2026 (via Exame)</small>
+          </div>
+          <div class="g-dado">
+            <b>54%</b>
+            <p>dos cliques do Google vão para os 3 primeiros resultados.</p>
+            <small>Fonte: Backlinko, estudo de CTR orgânico</small>
+          </div>
+          <div class="g-dado">
+            <b>10x</b>
+            <p>mais cliques para o 1º lugar do que para o 10º.</p>
+            <small>Fonte: Backlinko, estudo de CTR orgânico</small>
+          </div>
+        </div>
+
+        <div class="google-mudou">
+          <p class="google-mudou-tit">O jeito de encontrar empresas mudou</p>
+          <ul>
+            <li><b>Busca no celular, perto de mim.</b> A pessoa abre o Google ou o Maps e escolhe entre as primeiras opções.</li>
+            <li><b>Comparação em segundos.</b> Nota, fotos, horário e site ficam lado a lado. Quem explica melhor ganha a confiança.</li>
+            <li><b>A IA já responde por você.</b> O Modo IA do Google resume e indica empresas a partir do que encontra na internet. Sem site, sobra pouco para falar de você.</li>
+          </ul>
+          <a href="#" class="btn-primary" data-qualifica>
+            Quero meu site
+            <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg?v=2" alt="">
+          </a>
+        </div>
+      </div>
+
+      <div class="proj-pilha">
+
+        <div class="proj-card">
+          <a class="proj-thumb" href="case-ai-comet.html" aria-label="Ver o projeto AI Comet">
+            <img loading="lazy" decoding="async" width="1616" height="1264" src="teste.site/assets/img/Imagens-Angelo.site/source/CAPA%20AI%20COMET%20BEHANCE%20LP.webp" alt="AI Comet — landing page e identidade">
+          </a>
+          <div class="proj-meta">
+            <div class="proj-col">
+              <p class="proj-name">AI Comet</p>
+              <span class="proj-rule"></span>
+              <p class="proj-tags">Identidade · UI · Landing page</p>
+            </div>
+            <div class="proj-col">
+              <p class="proj-sub">CRM com IA nativa</p>
+              <span class="proj-rule"></span>
+              <a href="case-ai-comet.html" class="proj-link" aria-label="Ver o projeto AI Comet">Ver projeto <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <a class="proj-thumb" href="case-solar-ruby.html" aria-label="Ver o projeto Solar Ruby">
+            <img loading="lazy" decoding="async" width="1616" height="1264" src="teste.site/assets/img/Imagens-Angelo.site/source/Capa.webp" alt="Solar Ruby — landing page">
+          </a>
+          <div class="proj-meta">
+            <div class="proj-col">
+              <p class="proj-name">Solar Ruby</p>
+              <span class="proj-rule"></span>
+              <p class="proj-tags">Landing page · UI</p>
+            </div>
+            <div class="proj-col">
+              <p class="proj-sub">Energia solar</p>
+              <span class="proj-rule"></span>
+              <a href="case-solar-ruby.html" class="proj-link" aria-label="Ver o projeto Solar Ruby">Ver projeto <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <a class="proj-thumb" href="case-hard-flow.html" aria-label="Ver o projeto Hard Flow">
+            <img loading="lazy" decoding="async" width="1440" height="900" src="teste.site/assets/img/case-hard-flow/showcase.webp" alt="Hard Flow — identidade, site e social media">
+          </a>
+          <div class="proj-meta">
+            <div class="proj-col">
+              <p class="proj-name">Hard Flow</p>
+              <span class="proj-rule"></span>
+              <p class="proj-tags">Identidade · Site · Social media</p>
+            </div>
+            <div class="proj-col">
+              <p class="proj-sub">Growth marketing</p>
+              <span class="proj-rule"></span>
+              <a href="case-hard-flow.html" class="proj-link" aria-label="Ver o projeto Hard Flow">Ver projeto <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="proj-cta">
+        <a href="#" class="btn-light" data-qualifica>Quero algo assim pro meu negócio →</a>
+        <a href="https://www.behance.net/FanzeDesign" class="btn-secondary" target="_blank" rel="noopener noreferrer">Portfólio completo no Behance →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- objeção: "mas eu posso fazer meu site com IA" -->
+  <section class="ia-section" id="com-ia">
+    <div class="ia-moldura">
+      <div class="ia-cabeca">
+        <div class="ia-texto">
+          <p class="ia-objecao" data-anima>“Mas eu posso fazer meu site com IA.”</p>
+          <h2 data-anima>Pode. Eu também uso. A diferença é quem revisa.</h2>
+          <p data-anima>A IA monta uma página em minutos. Mas alguém precisa pedir, testar, corrigir e publicar, e o seu tempo é para cuidar da empresa. Ela também não decide sozinha o que vende, nem confere o que pode vazar.</p>
+          <p class="ia-braco" data-anima>É aí que eu entro, como o braço que resolve isso por você: a IA gera, eu faço a curadoria e entrego pronto.</p>
+        </div>
+        <div class="ia-tela" aria-hidden="true">
+          <div class="ia-prompt"><span class="ia-digita"></span><i class="ia-caret"></i></div>
+          <div class="ia-pagina">
+            <div class="ia-b ia-b--nav"></div>
+            <div class="ia-b ia-b--hero"><i class="ia-l l1"></i><i class="ia-l l2"></i><i class="ia-cta">Agendar</i></div>
+            <div class="ia-linha"><div class="ia-b ia-b--card"></div><div class="ia-b ia-b--card"></div><div class="ia-b ia-b--card"></div></div>
+            <div class="ia-b ia-b--form"><i class="ia-l l3"></i></div>
+          </div>
+          <span class="ia-alerta ia-a1">Igual a mil outros sites</span>
+          <span class="ia-alerta ia-a2">Sem botão para agendar</span>
+          <span class="ia-alerta ia-a3">Chave exposta no código</span>
+          <span class="ia-ok">Revisado pelo Angelo</span>
+          <i class="ia-cursor"><svg viewBox="0 0 16 18" width="18" height="20"><path d="M1 1l13 7.2-5.6 1.4L5.6 15z" fill="#fff" stroke="#17100b" stroke-width="1.4"/></svg></i>
+        </div>
+      </div>
+
+      <div class="ia-tabela">
+        <div class="ia-col ia-col--so" data-anima>
+          <p class="ia-rotulo">Site feito só com IA</p>
+          <ul>
+            <li><b>Tempo</b>Você para o seu trabalho para pedir, testar e corrigir.</li>
+            <li><b>Layout</b>O mesmo modelo que aparece em mil outros sites.</li>
+            <li><b>Navegação</b>Textos e botões onde a IA achou melhor.</li>
+            <li><b>Segurança</b>Ninguém confere se ficou senha ou chave no código.</li>
+            <li><b>Resultado</b>Bonito, mas não diz ao cliente o que fazer.</li>
+          </ul>
+        </div>
+        <div class="ia-col ia-col--curado" data-anima>
+          <p class="ia-rotulo">IA com a minha curadoria</p>
+          <ul>
+            <li><b>Tempo</b>Você cuida da empresa. Eu entrego o site pronto.</li>
+            <li><b>Layout</b>Desenhado para a sua marca, com cara própria.</li>
+            <li><b>Navegação</b>Estrutura revisada para a pessoa bater o olho, entender e chamar.</li>
+            <li><b>Segurança</b>Revisão do código antes de ir ao ar.</li>
+            <li><b>Resultado</b>Cada parte leva ao WhatsApp ou ao agendamento.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ia-seguro">
+        <div class="ia-seg" data-anima>
+          <span class="ia-seg-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          <div>
+            <b>Prévia grátis antes de fechar</b>
+            <p>Você vê como o seu site vai ficar antes de ele estar pronto, sem pagar nada por isso.</p>
+          </div>
+        </div>
+        <div class="ia-seg" data-anima>
+          <span class="ia-seg-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10h19M6.5 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <b>Pagamento parcelado</b>
+            <p>O valor não precisa sair de uma vez. A gente combina as parcelas na conversa.</p>
+          </div>
+        </div>
+        <div class="ia-seg" data-anima>
+          <span class="ia-seg-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <b>7 dias para desistir</b>
+            <p>Mudou de ideia nos primeiros 7 dias? Você recebe o valor de volta, sem burocracia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ia-rodape">
+        <div class="ia-checks">
+          <p>O que eu confiro antes de publicar</p>
+          <ul>
+            <li>Endereço seguro (HTTPS)</li>
+            <li>Formulário protegido contra spam</li>
+            <li>Nenhuma senha ou chave no código</li>
+            <li>Hospedagem confiável</li>
+          </ul>
+        </div>
+        <a href="#" class="btn-primary" data-qualifica>
+          Quero um site revisado
+          <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg?v=2" alt="">
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="dor-section">
-    <div class="dor-pin">
-      <div class="dor-inner">
-        <h2 class="dor-title" data-anima>Seu negócio é bom. Seu material ainda não diz isso.</h2>
-        <div class="dor-list">
-          <div class="dor-item">
-            <span class="dor-bar"></span>
-            <p class="dor-text">A peça sai improvisada e quem vê percebe antes de ler o texto.</p>
-          </div>
-          <div class="dor-item">
-            <span class="dor-bar"></span>
-            <p class="dor-text">Cada material tem uma cara diferente e ninguém reconhece a marca de um post pro outro.</p>
-          </div>
-          <div class="dor-item">
-            <span class="dor-bar"></span>
-            <p class="dor-text">O site, quando existe, não fala a mesma língua do feed.</p>
-          </div>
-          <div class="dor-item">
-            <span class="dor-bar"></span>
-            <p class="dor-text">O concorrente cobra mais caro e mesmo assim é ele que fecha.</p>
+  <!-- SEXTA DOBRA · projetos para social media -->
+  <section class="proj-section proj-section--social">
+    <div class="proj-inner">
+
+      <div class="proj-header">
+        <h2>Social Media</h2>
+        <p>Carrossel · Estático · Impressos</p>
+      </div>
+
+      <div class="proj-pilha">
+
+        <div class="proj-card">
+          <a class="proj-thumb" href="case-social-ai-comet.html" aria-label="Ver o projeto AI Comet · social media">
+            <img loading="lazy" decoding="async" width="1600" height="1214" src="teste.site/assets/img/social-media/thumb-ai-comet.webp" alt="AI Comet — criativo para CRM">
+          </a>
+          <div class="proj-meta">
+            <div class="proj-col">
+              <p class="proj-name">AI Comet</p>
+              <span class="proj-rule"></span>
+              <p class="proj-tags">Social media · CRM</p>
+            </div>
+            <div class="proj-col">
+              <p class="proj-sub">Criativo para CRM</p>
+              <span class="proj-rule"></span>
+              <a href="case-social-ai-comet.html" class="proj-link" aria-label="Ver o projeto AI Comet · social media">Ver projeto <span class="arrow">→</span></a>
+            </div>
           </div>
         </div>
+
+        <div class="proj-card">
+          <a class="proj-thumb" href="case-social-ativasolar.html" aria-label="Ver o projeto AtivaSolar · social media">
+            <img loading="lazy" decoding="async" width="1200" height="908" src="teste.site/assets/img/social-media/thumb-ativasolar.webp" alt="AtivaSolar — sistema de peças para redes sociais">
+          </a>
+          <div class="proj-meta">
+            <div class="proj-col">
+              <p class="proj-name">AtivaSolar</p>
+              <span class="proj-rule"></span>
+              <p class="proj-tags">Social media · Sistema de peças</p>
+            </div>
+            <div class="proj-col">
+              <p class="proj-sub">Criativos em volume</p>
+              <span class="proj-rule"></span>
+              <a href="case-social-ativasolar.html" class="proj-link" aria-label="Ver o projeto AtivaSolar · social media">Ver projeto <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <a class="proj-thumb" href="case-social-hive.html" aria-label="Ver o projeto Hive · social media">
+            <img loading="lazy" decoding="async" width="1200" height="908" src="teste.site/assets/img/social-media/thumb-hive.webp" alt="Hive — estudo de identidade">
+          </a>
+          <div class="proj-meta">
+            <div class="proj-col">
+              <p class="proj-name">Hive</p>
+              <span class="proj-rule"></span>
+              <p class="proj-tags">Identidade · Aplicações</p>
+            </div>
+            <div class="proj-col">
+              <p class="proj-sub">Estudo de identidade</p>
+              <span class="proj-rule"></span>
+              <a href="case-social-hive.html" class="proj-link" aria-label="Ver o projeto Hive · social media">Ver projeto <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="proj-cta">
+        <a href="#" class="btn-light" data-qualifica>Quero algo assim pro meu negócio →</a>
+        <a href="https://www.behance.net/FanzeDesign" class="btn-secondary" target="_blank" rel="noopener noreferrer">Portfólio completo no Behance →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- depoimentos logo depois dos projetos: a prova chega quando a pessoa
+       esta decidindo se confia (antes ficava depois do FAQ) -->
+  <section class="dep-section" id="depoimentos">
+    <div class="dep-moldura">
+      <div class="dep-cabeca">
+        <h2 data-anima>Quem recebeu o trabalho, respondeu assim.</h2>
+        <p data-anima>Áudios reais de clientes no WhatsApp. Dá o play. Para preservar quem me contratou, distorci as vozes e só mostro o nome de quem autorizou.</p>
+      </div>
+      <div class="dep-lista">
+
+        <figure class="dep-card" data-anima>
+          <div class="wa">
+            <div class="wa-topo">
+              <svg class="wa-voltar" viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="#aebac1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="wa-foto wa-foto--a"></span>
+              <div class="wa-nome"><b>Ana</b><small>Advogada</small></div>
+            </div>
+            <div class="wa-chat">
+              <div class="wa-img">
+                <img loading="lazy" decoding="async" width="675" height="816" src="teste.site/assets/img/depoimentos/advogada-apresentacao.webp" alt="Prévia dos slides da apresentação de portfólio jurídico enviada pelo WhatsApp, com rostos e nomes borrados">
+              </div>
+              <span class="wa-data">18/12/2026</span>
+              <div class="wa-msg wa-msg--audio" data-audio>
+                <button class="wa-play" type="button" aria-label="Ouvir o áudio da cliente advogada"></button>
+                <div class="wa-trilha">
+                  <span class="wa-onda" data-onda="29,35,88,45,47,73,45,47,50,72,61,41,59,53,56,60,59,33,44,52,69,47,41,38,50,46,100,68,48,60,51,43,26,68,43,52,77,66,40,71,68,46"></span>
+                  <span class="wa-tempo">0:30</span>
+                </div>
+                <span class="wa-avatar"><span class="wa-foto wa-foto--a"></span><svg viewBox="0 0 24 24" width="14" height="14"><rect x="9" y="3" width="6" height="11" rx="3" fill="#53bdeb"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3" fill="none" stroke="#53bdeb" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <audio preload="none" src="teste.site/assets/audio/depoimento-advogada.mp3"></audio>
+                <p class="wa-transcricao"><small>Transcrição</small>“A apresentação ficou muito legal, parabéns, eu adorei. Ficou exatamente do jeito que eu esperava. O design ficou incrível, e aquela parte do ecossistema ficou muito legal. Você deu uma solução super criativa, ao mesmo tempo ficou clean, ficou chamativo, eu amei. Você já pode colocar isso como nosso padrão, esse estilo de apresentação. Ficou extremamente elegante e, ao mesmo tempo, sem deixar de ser criativo. Eu adorei, amei, amei.”</p>
+                <time>17:25</time>
+              </div>
+            </div>
+          </div>
+          <figcaption class="dep-legenda">Apresentação de portfólio jurídico</figcaption>
+        </figure>
+
+        <figure class="dep-card" data-anima>
+          <div class="wa">
+            <div class="wa-topo">
+              <svg class="wa-voltar" viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="#aebac1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="wa-foto wa-foto--b"></span>
+              <div class="wa-nome"><b class="wa-borrado">Nome do cliente</b><small>Sócio de agência de marketing</small></div>
+            </div>
+            <div class="wa-chat">
+              <div class="wa-msg wa-msg--eu wa-msg--foto">
+                <img loading="lazy" decoding="async" width="1456" height="841" src="teste.site/assets/img/depoimentos/agencia-site.webp" alt="Página inicial do site institucional da agência de marketing, com rostos e marca borrados">
+                <p>Página já feita <img class="wa-emoji" src="teste.site/assets/img/depoimentos/check.png" width="20" height="20" alt="concluído"></p>
+                <time>21:18 <i class="wa-lido">✓✓</i></time>
+              </div>
+              <span class="wa-data">26/11/2026</span>
+              <div class="wa-msg wa-msg--audio" data-audio>
+                <button class="wa-play" type="button" aria-label="Ouvir o áudio do cliente da agência"></button>
+                <div class="wa-trilha">
+                  <span class="wa-onda" data-onda="15,90,43,76,44,86,35,88,63,54,86,34,28,36,82,47,44,42,42,31,66,37,15,98,62,83,20,99,41,70,64,70,68,79,75,33,100,64,51,91,45,16"></span>
+                  <span class="wa-tempo">0:26</span>
+                </div>
+                <span class="wa-avatar"><span class="wa-foto wa-foto--b"></span><svg viewBox="0 0 24 24" width="14" height="14"><rect x="9" y="3" width="6" height="11" rx="3" fill="#53bdeb"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3" fill="none" stroke="#53bdeb" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <audio preload="none" src="teste.site/assets/audio/depoimento-agencia.mp3"></audio>
+                <p class="wa-transcricao"><small>Transcrição</small>“Caramba, Ângelo, caramba, tá ficando top demais, tá ficando top demais. (...) Cara, tá top demais isso aí, de verdade mesmo, viu? Parabéns aí, vai dar bom. Tô gostando desse layout, dessa pegada que você tá seguindo.”</p>
+                <time>09:01</time>
+              </div>
+            </div>
+          </div>
+          <figcaption class="dep-legenda">Site institucional</figcaption>
+        </figure>
+
       </div>
     </div>
   </section>
@@ -3591,157 +4050,23 @@
     </div>
   </section>
 
-  <section class="proj-section" id="trabalho">
-    <div class="proj-inner">
-
-      <div class="proj-header">
-        <h2>Trabalho selecionado</h2>
-        <p>Identidade · Landing page · Site institucional · Social media</p>
-        <!-- só existe no tablet, onde o cabeçalho vira uma linha com
-             esse rótulo alinhado à direita -->
-        <span class="proj-tag-tablet">Projetos em destaque</span>
+  <section class="stats-section">
+    <div class="stats">
+      <!-- o data-num alimenta a versão em texto do número, que substitui
+           o canvas de partículas no mobile -->
+      <div class="stat" data-num="+2.500">
+        <canvas class="stat-num-canvas" data-text="+2.500" data-font-size="120"></canvas>
+        <p>peças entregues</p>
       </div>
-
-      <div class="proj-pilha">
-
-        <div class="proj-card">
-          <a class="proj-thumb" href="case-ai-comet.html" aria-label="Ver o projeto AI Comet">
-            <img loading="lazy" decoding="async" width="756" height="240" src="teste.site/assets/img/Imagens-Angelo.site/%5Bimg%5D%20thumb%20do%20projeto-3.webp" alt="AI Comet — landing page e identidade">
-          </a>
-          <div class="proj-meta">
-            <div class="proj-col">
-              <p class="proj-name">AI COMET</p>
-              <span class="proj-rule"></span>
-              <p class="proj-tags">Identidade · UI · Landing page</p>
-            </div>
-            <div class="proj-col">
-              <p class="proj-sub">CRM COM IA NATIVA</p>
-              <span class="proj-rule"></span>
-              <a href="case-ai-comet.html" class="proj-link" aria-label="Ver o projeto AI Comet">Ver projeto <span class="arrow">→</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-card">
-          <a class="proj-thumb" href="case-solar-ruby.html" aria-label="Ver o projeto Solar Ruby">
-            <img loading="lazy" decoding="async" width="398" height="240" src="teste.site/assets/img/Imagens-Angelo.site/%5Bimg%5D%20thumb%20do%20projeto-5.webp" alt="Solar Ruby — landing page">
-          </a>
-          <div class="proj-meta">
-            <div class="proj-col">
-              <p class="proj-name">SOLAR RUBY</p>
-              <span class="proj-rule"></span>
-              <p class="proj-tags">Landing page · UI</p>
-            </div>
-            <div class="proj-col">
-              <p class="proj-sub">ENERGIA SOLAR</p>
-              <span class="proj-rule"></span>
-              <a href="case-solar-ruby.html" class="proj-link" aria-label="Ver o projeto Solar Ruby">Ver projeto <span class="arrow">→</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-card">
-          <a class="proj-thumb" href="case-hard-flow.html" aria-label="Ver o projeto Hard Flow">
-            <img loading="lazy" decoding="async" width="1440" height="900" src="teste.site/assets/img/case-hard-flow/showcase.webp" alt="Hard Flow — identidade, site e social media">
-          </a>
-          <div class="proj-meta">
-            <div class="proj-col">
-              <p class="proj-name">HARD FLOW</p>
-              <span class="proj-rule"></span>
-              <p class="proj-tags">Identidade · Site · Social media</p>
-            </div>
-            <div class="proj-col">
-              <p class="proj-sub">GROWTH MARKETING</p>
-              <span class="proj-rule"></span>
-              <a href="case-hard-flow.html" class="proj-link" aria-label="Ver o projeto Hard Flow">Ver projeto <span class="arrow">→</span></a>
-            </div>
-          </div>
-        </div>
-
+      <div class="stat" data-num="+27.172">
+        <canvas class="stat-num-canvas" data-text="27.172" data-font-size="120"></canvas>
+        <p>views no Behance</p>
       </div>
-
-      <div class="proj-cta">
-        <a href="#" class="btn-light" data-qualifica>Quero algo assim pro meu negócio →</a>
-        <a href="https://www.behance.net/FanzeDesign" class="btn-secondary" target="_blank" rel="noopener noreferrer">Portfólio completo no Behance →</a>
-      </div>
-
     </div>
   </section>
 
-  <!-- SEXTA DOBRA · projetos para social media -->
-  <section class="proj-section proj-section--social">
-    <div class="proj-inner">
-
-      <div class="proj-header">
-        <h2>Projetos para Social Media</h2>
-        <p>Carrossel · Estático · Impressos</p>
-      </div>
-
-      <div class="proj-pilha">
-
-        <div class="proj-card">
-          <a class="proj-thumb" href="case-social-ai-comet.html" aria-label="Ver o projeto AI Comet · social media">
-            <img loading="lazy" decoding="async" width="1600" height="1214" src="teste.site/assets/img/social-media/thumb-ai-comet.webp" alt="AI Comet — criativo para CRM">
-          </a>
-          <div class="proj-meta">
-            <div class="proj-col">
-              <p class="proj-name">AI COMET</p>
-              <span class="proj-rule"></span>
-              <p class="proj-tags">Social media · CRM</p>
-            </div>
-            <div class="proj-col">
-              <p class="proj-sub">CRIATIVO PARA CRM</p>
-              <span class="proj-rule"></span>
-              <a href="case-social-ai-comet.html" class="proj-link" aria-label="Ver o projeto AI Comet · social media">Ver projeto <span class="arrow">→</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-card">
-          <a class="proj-thumb" href="case-social-ativasolar.html" aria-label="Ver o projeto AtivaSolar · social media">
-            <img loading="lazy" decoding="async" width="1200" height="908" src="teste.site/assets/img/social-media/thumb-ativasolar.webp" alt="AtivaSolar — sistema de peças para redes sociais">
-          </a>
-          <div class="proj-meta">
-            <div class="proj-col">
-              <p class="proj-name">ATIVASOLAR</p>
-              <span class="proj-rule"></span>
-              <p class="proj-tags">Social media · Sistema de peças</p>
-            </div>
-            <div class="proj-col">
-              <p class="proj-sub">CRIATIVOS EM VOLUME</p>
-              <span class="proj-rule"></span>
-              <a href="case-social-ativasolar.html" class="proj-link" aria-label="Ver o projeto AtivaSolar · social media">Ver projeto <span class="arrow">→</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-card">
-          <a class="proj-thumb" href="case-social-hive.html" aria-label="Ver o projeto Hive · social media">
-            <img loading="lazy" decoding="async" width="1200" height="908" src="teste.site/assets/img/social-media/thumb-hive.webp" alt="Hive — estudo de identidade">
-          </a>
-          <div class="proj-meta">
-            <div class="proj-col">
-              <p class="proj-name">HIVE</p>
-              <span class="proj-rule"></span>
-              <p class="proj-tags">Identidade · Aplicações</p>
-            </div>
-            <div class="proj-col">
-              <p class="proj-sub">ESTUDO DE IDENTIDADE</p>
-              <span class="proj-rule"></span>
-              <a href="case-social-hive.html" class="proj-link" aria-label="Ver o projeto Hive · social media">Ver projeto <span class="arrow">→</span></a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="proj-cta">
-        <a href="#" class="btn-light" data-qualifica>Quero algo assim pro meu negócio →</a>
-        <a href="https://www.behance.net/FanzeDesign" class="btn-secondary" target="_blank" rel="noopener noreferrer">Portfólio completo no Behance →</a>
-      </div>
-
-    </div>
-  </section>
+  <!-- a dobra "Seu negócio é bom. Seu material ainda não diz isso." saiu em 18/12/2026:
+       repetia as dores do Método e do Antes e Depois -->
 
   <!-- SÉTIMA DOBRA · sobre -->
   <section class="sobre-section" id="sobre">
@@ -3805,7 +4130,7 @@
           </div>
           <a href="#" class="btn-primary" data-qualifica>
             Solicitar orçamento
-            <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg" alt="">
+            <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg?v=2" alt="">
           </a>
         </div>
 
@@ -3845,10 +4170,12 @@
             <p class="etapa-texto">Preenche o formulário aqui embaixo com o que seu negócio precisa agora. Leva menos de um minuto.</p>
             <!-- cena: a conversa chegando, e a resposta dela saindo em laranja -->
             <div class="etapa-cena etapa-cena--conversa" aria-hidden="true">
-              <span class="balao balao--curto"></span>
-              <span class="balao balao--medio"></span>
-              <span class="balao balao--voce"></span>
-              <span class="digitando"><i></i><i></i><i></i></span>
+              <div class="c-chat">
+                <p class="msg msg--eu m1">Oi! Preciso de um site</p>
+                <p class="msg msg--eu m2">e posts pra semana</p>
+                <span class="digita m3"><i></i><i></i><i></i></span>
+                <p class="msg msg--ele m4">Anotado. Me conta mais!</p>
+              </div>
             </div>
           </div>
           <div class="etapa">
@@ -3857,24 +4184,16 @@
             <p class="etapa-texto">Com a mensagem já detalhada, eu retorno com prazo e valor certos pro seu caso. Sem tabela genérica.</p>
             <!-- cena: o aviso do WhatsApp acendendo no laranja da marca -->
             <div class="etapa-cena etapa-cena--zap" aria-hidden="true">
-              <span class="zap-linha">
-                <span class="zap">
-                <span class="zap-halo"></span>
-                <span class="zap-halo zap-halo--dois"></span>
-                <svg class="zap-glifo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="fogoZap" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#ff7a33"/>
-                      <stop offset="55%" stop-color="#ff2d00"/>
-                      <stop offset="100%" stop-color="#c10b00"/>
-                    </linearGradient>
-                  </defs>
-                  <path fill="url(#fogoZap)" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.464 3.488"/>
-                </svg>
-                </span>
-                <span class="zap-texto"><i class="zap-l zap-l--1"></i><i class="zap-l zap-l--2"></i></span>
-                <span class="zap-badge">1</span>
-              </span>
+              <div class="c-topo">
+                <span class="c-avatar">AF</span>
+                <span class="c-nome">Angelo Felipe<small>online no WhatsApp</small></span>
+                <span class="c-badge">1</span>
+              </div>
+              <p class="msg msg--ele m1">Vi seu pedido!</p>
+              <div class="c-proposta m4">
+                <span>Prazo <b class="ok k1">✓</b></span>
+                <span>Valor <b class="ok k2">✓</b></span>
+              </div>
             </div>
           </div>
           <div class="etapa">
@@ -3883,11 +4202,20 @@
             <p class="etapa-texto">Referência, prazo e o que sua marca precisa comunicar. Aqui a gente decide junto antes de eu desenhar qualquer coisa.</p>
             <!-- cena: as peças tortas assentando, com as guias piscando no encaixe -->
             <div class="etapa-cena etapa-cena--alinha" aria-hidden="true">
-              <span class="guia guia--v"></span>
-              <span class="guia guia--h"></span>
-              <span class="bloco bloco--1"></span>
-              <span class="bloco bloco--2"></span>
-              <span class="bloco bloco--3"></span>
+              <div class="c-tela">
+                <span class="guia guia--v"></span>
+                <span class="guia guia--h"></span>
+                <span class="peca peca--1">Aa</span>
+                <span class="peca peca--2"></span>
+                <span class="peca peca--3"></span>
+                <span class="mao mao--voce">Você</span>
+                <span class="mao mao--eu">Eu</span>
+              </div>
+              <ul class="c-lista">
+                <li class="t1"><b class="ok k1">✓</b>Referência</li>
+                <li class="t2"><b class="ok k2">✓</b>Prazo</li>
+                <li class="t3"><b class="ok k3">✓</b>Mensagem</li>
+              </ul>
             </div>
           </div>
           <div class="etapa">
@@ -3896,12 +4224,9 @@
             <p class="etapa-texto">Arquivos nos formatos certos, prontos pra publicar ou pra subir no ar. Editáveis inclusos.</p>
             <!-- cena: o pacote percorrendo a rota até a entrega -->
             <div class="etapa-cena etapa-cena--entrega" aria-hidden="true">
-              <span class="entrega-trilho">
-                <span class="rota"></span>
-                <span class="destino"></span>
-                <span class="pacote"></span>
-                <span class="entregue">✓</span>
-              </span>
+              <div class="c-arq a1"><span class="c-tipo">SVG</span><span class="c-arq-nome">Logo editável<i></i></span><b class="ok k1">✓</b></div>
+              <div class="c-arq a2"><span class="c-tipo">PNG</span><span class="c-arq-nome">Posts prontos<i></i></span><b class="ok k2">✓</b></div>
+              <div class="c-arq a3"><span class="c-tipo">WEB</span><span class="c-arq-nome">Site no ar<i></i></span><b class="ok k3">✓</b></div>
             </div>
           </div>
         </div>
@@ -3934,7 +4259,7 @@
           <div class="pergunta-info">
             <h3>Como funciona o pagamento?</h3>
             <div class="pergunta-resposta-track">
-              <div><p>Metade na aprovação do orçamento e metade na entrega dos arquivos. Projetos maiores podem ser divididos por etapa.</p></div>
+              <div><p>O padrão é metade na aprovação do orçamento e metade na entrega dos arquivos. Se preferir, dá para parcelar: a gente combina as parcelas na conversa. Projetos maiores também podem ser divididos por etapa.</p></div>
             </div>
           </div>
           <span class="pergunta-icone" aria-hidden="true">
@@ -3999,10 +4324,80 @@
         </button>
       </div>
 
+      <div class="pergunta">
+        <button class="pergunta-toggle" type="button" aria-expanded="false">
+          <div class="pergunta-info">
+            <h3>Preciso pagar para colocar o site no ar?</h3>
+            <div class="pergunta-resposta-track">
+              <div><p>Só a hospedagem, que hoje vai até R$ 28 por ano, e esse valor pode mudar. Domínio próprio é pago à parte. Com a sua aprovação, subo no mesmo dia.</p></div>
+            </div>
+          </div>
+          <span class="pergunta-icone" aria-hidden="true">
+            <img loading="lazy" decoding="async" width="58" height="58" src="teste.site/assets/Icons/Icons-Angelo.site/Perguntas/plus.svg" alt="">
+          </span>
+        </button>
+      </div>
+
+      <div class="pergunta">
+        <button class="pergunta-toggle" type="button" aria-expanded="false">
+          <div class="pergunta-info">
+            <h3>O site vai me trazer clientes?</h3>
+            <div class="pergunta-resposta-track">
+              <div><p>Ele ajuda quem já ouviu falar de você a entender o que faz e chamar no WhatsApp. Para chegar gente nova, ele trabalha junto com Google, redes sociais, anúncios e indicação.</p></div>
+            </div>
+          </div>
+          <span class="pergunta-icone" aria-hidden="true">
+            <img loading="lazy" decoding="async" width="58" height="58" src="teste.site/assets/Icons/Icons-Angelo.site/Perguntas/plus.svg" alt="">
+          </span>
+        </button>
+      </div>
+
+      <div class="pergunta">
+        <button class="pergunta-toggle" type="button" aria-expanded="false">
+          <div class="pergunta-info">
+            <h3>Meus dados e os dos meus clientes ficam seguros?</h3>
+            <div class="pergunta-resposta-track">
+              <div><p>Antes de publicar, confiro o endereço seguro (HTTPS), a proteção do formulário contra spam e se ficou alguma senha ou chave no código.</p></div>
+            </div>
+          </div>
+          <span class="pergunta-icone" aria-hidden="true">
+            <img loading="lazy" decoding="async" width="58" height="58" src="teste.site/assets/Icons/Icons-Angelo.site/Perguntas/plus.svg" alt="">
+          </span>
+        </button>
+      </div>
+
     </div>
   </section>
 
   <!-- DÉCIMA DOBRA · cta final -->
+  <!-- depoimentos reais: áudios com voz distorcida e nomes borrados (pedido do Angelo) -->
+
+  <section class="ad-section" id="antes-depois">
+    <div class="ad-moldura">
+      <h2 data-anima>O que muda quando o design trabalha por você.</h2>
+      <div class="ad-colunas">
+        <div class="ad-col ad-antes" data-anima>
+          <p class="ad-rotulo">Antes</p>
+          <ul>
+          <li>“Tenho vergonha de mandar meu perfil.”</li>
+          <li>“Perguntam o preço e somem.”</li>
+          <li>“Faço o post na pressa, do jeito que dá.”</li>
+          <li>“Meu concorrente parece maior do que eu.”</li>
+          </ul>
+        </div>
+        <div class="ad-col ad-depois" data-anima>
+          <p class="ad-rotulo">Depois</p>
+          <ul>
+          <li>Seu perfil vira um cartão de visita que você manda sem pensar duas vezes.</li>
+          <li>Quem chega já entende o que você faz e por que vale o preço.</li>
+          <li>Peças prontas no padrão da marca, sem improviso de última hora.</li>
+          <li>Sua empresa transmite o tamanho do trabalho que entrega.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="cta-final" id="comecar">
    <div class="cta-moldura">
     <canvas class="hero-bg" aria-hidden="true"></canvas>
@@ -4010,13 +4405,18 @@
       <div class="cta-final-texto">
         <h2>Me conta o que <br class="cta-final-quebra">seu negócio precisa.</h2>
         <p>Você marca as opções, eu recebo tudo já organizado no WhatsApp e volto com prazo e valor certos pro seu caso.</p>
+        <div class="cta-garantias">
+          <span class="cta-gar"><span class="cta-gar-t">Veja antes de pagar</span></span>
+          <span class="cta-gar"><span class="cta-gar-t">Parcele se precisar</span></span>
+          <span class="cta-gar"><span class="cta-gar-t">7 dias para desistir</span></span>
+        </div>
       </div>
       <div class="cta-final-ctas">
         <a href="#" class="btn-primary" data-qualifica>
           Começar meu projeto
-          <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg" alt="">
+          <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg?v=2" alt="">
         </a>
-        <a href="https://wa.me/5521992268562" class="btn-secondary" target="_blank" rel="noopener noreferrer">Prefere conversar antes? Chama no WhatsApp</a>
+        <a href="https://wa.me/5521992268562" class="btn-secondary vidro-liquido" data-lg-dark target="_blank" rel="noopener noreferrer"><span class="cta-rotulo">Prefere conversar antes? Chama no WhatsApp</span></a>
       </div>
       <p class="cta-final-nota">Sem cadastro e sem compromisso. Seus dados de contato só entram no último passo.</p>
     </div>
@@ -4035,7 +4435,7 @@
         </div>
         <a href="#" class="btn-primary" data-qualifica>
           Começar meu projeto
-          <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg" alt="">
+          <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg?v=2" alt="">
         </a>
       </div>
 
@@ -4833,15 +5233,17 @@ document.querySelectorAll('.hero-bg').forEach(function(canvas){
       const baseY = i * LINE_GAP;
       const vpos  = H ? baseY / H : 0;
 
-      /* as ondas entram só a partir da metade inferior, deixando o headline limpo */
-      const fade = Math.min(1, Math.max(0, (vpos - 0.5) / 0.36));
+      /* as ondas entram a partir de pouco abaixo do meio, deixando o
+         headline limpo mas cobrindo os cartões (pra o vidro ter o que
+         distorcer atrás deles) */
+      const fade = Math.min(1, Math.max(0, (vpos - 0.42) / 0.4));
       if(fade <= 0.001) continue;
 
       lines.push({
         baseY,
         phase: i * 0.5,
         amp:   6 + vpos * 30,
-        alpha: fade * 0.34
+        alpha: fade * 0.55
       });
     }
   }
@@ -4930,6 +5332,10 @@ document.querySelectorAll('.hero-bg').forEach(function(canvas){
     desenharBrilho();
 
     ctx.globalCompositeOperation = 'source-over';
+
+    /* pixels distorcidos (assets/js/foto-distorce.js): os mesmos blocos
+       da foto tambem deslocam as ondas, so no canvas da hero */
+    if(window.heroPixelsOnda && hero.classList.contains('hero-moldura')) window.heroPixelsOnda(ctx, canvas, W, H);
   }
 
   function frame(){
@@ -5302,110 +5708,6 @@ document.querySelectorAll('.hero-bg').forEach(function(canvas){
 
 <script>
 /* =========================================
-   CURSOR FOLLOWER · rastro de luz
-
-   Corrente de pontos: o primeiro persegue o cursor e cada um dos
-   outros persegue o ANTERIOR da fila. Como cada elo já está atrasado
-   em relação ao anterior, o atraso vai se somando e a corrente inteira
-   desenha uma cauda atrás do ponteiro — sem precisar guardar histórico
-   de posições nem redesenhar nada em canvas.
-
-   O ponteiro do sistema fica como está: isso aqui só acompanha ele,
-   não substitui.
-
-   Só liga em mouse/trackpad de verdade (`hover:hover` + `pointer:fine`):
-   em touch não existe ponteiro pra seguir. E respeita quem pediu menos
-   movimento, igual todas as outras animações do site.
-========================================= */
-(function(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-  const QUANTIDADE = 34;
-  const TAMANHO_CABECA = 22;   /* px — o ponto da frente */
-  const TAMANHO_PONTA = 6;     /* px — o último fiapo da cauda */
-  /* EASE alto de propósito. O atraso de cada elo se MULTIPLICA pelo
-     tamanho da corrente, então ease baixo esticaria a cauda por quase
-     a tela inteira. E como o comprimento total é `QUANTIDADE × atraso
-     de cada elo`, os dois andam juntos: muitos pontos com ease alto dão
-     o MESMO tamanho de cauda que poucos pontos com ease baixo, só que
-     com os pontos bem mais juntos — que é o que faz o rastro ler como
-     luz contínua em vez de um colar de bolinhas. */
-  const EASE = 0.72;
-
-  const trilha = document.createElement('div');
-  trilha.className = 'cursor-trail';
-  trilha.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(trilha);
-
-  const pontos = [];
-
-  for(let i = 0; i < QUANTIDADE; i++){
-    /* 0 = cabeça, 1 = fim da cauda */
-    const t = i / (QUANTIDADE - 1);
-    const tamanho = TAMANHO_CABECA - (TAMANHO_CABECA - TAMANHO_PONTA) * t;
-
-    const ponto = document.createElement('i');
-    ponto.style.width = tamanho + 'px';
-    ponto.style.height = tamanho + 'px';
-    /* centraliza cada ponto no seu próprio eixo */
-    ponto.style.marginLeft = (-tamanho / 2) + 'px';
-    ponto.style.marginTop = (-tamanho / 2) + 'px';
-    ponto.style.opacity = (1 - t) * 0.85 + 0.06;
-    trilha.appendChild(ponto);
-
-    pontos.push({ el: ponto, x: 0, y: 0 });
-  }
-
-  let alvoX = 0, alvoY = 0;
-  let iniciado = false;
-
-  window.addEventListener('pointermove', function(e){
-    if(e.pointerType !== 'mouse') return;
-
-    alvoX = e.clientX;
-    alvoY = e.clientY;
-
-    /* no primeiro movimento a corrente inteira nasce embaixo do cursor;
-       sem isso ela viria chicoteando do canto (0,0) na primeira mexida */
-    if(!iniciado){
-      iniciado = true;
-      for(const p of pontos){ p.x = alvoX; p.y = alvoY; }
-      trilha.classList.add('is-visivel');
-    }
-  }, { passive: true });
-
-  /* apagar quando o mouse sai da janela, senão o rastro fica aceso
-     parado num canto como se tivesse travado */
-  document.addEventListener('mouseleave', function(){
-    trilha.classList.remove('is-visivel');
-  });
-
-  document.addEventListener('mouseenter', function(){
-    if(iniciado) trilha.classList.add('is-visivel');
-  });
-
-  function passo(){
-    /* cada elo mira em quem vem antes; o primeiro mira no cursor */
-    let miraX = alvoX, miraY = alvoY;
-
-    for(const p of pontos){
-      p.x += (miraX - p.x) * EASE;
-      p.y += (miraY - p.y) * EASE;
-      p.el.style.transform = 'translate3d(' + p.x + 'px, ' + p.y + 'px, 0)';
-      miraX = p.x;
-      miraY = p.y;
-    }
-
-    requestAnimationFrame(passo);
-  }
-
-  requestAnimationFrame(passo);
-})();
-</script>
-
-<script>
-/* =========================================
    BARRA CONDENSADA
 
    O menu passou a morar dentro da moldura da hero, entao ele
@@ -5487,6 +5789,7 @@ document.querySelectorAll('.hero-bg').forEach(function(canvas){
 })();
 </script>
 
+<script src="teste.site/assets/js/foto-distorce.js" defer></script>
 <script src="teste.site/assets/js/liquid-glass.js"></script>
 <script>
 /* VIDRO LIQUIDO: o vidro da Nordify (assets/js/liquid-glass.js) nos
@@ -5495,15 +5798,148 @@ document.querySelectorAll('.hero-bg').forEach(function(canvas){
    <main>, e a pagina nao precisa disso pra dois elementos pequenos. */
 (function(){
   if(!window.LiquidGlass) return;
+  var vivos = [];   /* vidros que ficam sobre o fundo animado da hero */
   document.querySelectorAll('.vidro-liquido').forEach(function(el){
     var r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 20;
     /* mais evidente que o padrao deles (rim 1.3, blur 2.5,
        reflexo 2.5): borda que refrata mais larga, quase sem fosco e
        o entorno espelhado com mais forca */
-    window.LiquidGlass.createLiquidGlass(el, { radius: r, rim: 1.9, blur: 1, saturate: 1.35, reflectStrength: 4.5, promote: false });
+    var inst = window.LiquidGlass.createLiquidGlass(el, { radius: r, rim: 1.9, blur: 1, saturate: 1.35, reflectStrength: 4.5, promote: false });
+    /* O fundo da hero e um canvas que anima sozinho (a onda). O
+       backdrop-filter do vidro NAO repinta quando so o conteudo atras
+       muda, entao a onda congelava dentro do vidro e parecia que ele so
+       desfocava, sem refratar. O proprio modulo resolve isso com
+       refresh() (ver doc do createLiquidGlass): chamar por quadro mantem
+       a onda viva na refracao/reflexo. So os vidros da hero precisam;
+       o resto da pagina tem fundo parado. */
+    if(inst && inst.refresh && el.closest('.hero-moldura')) vivos.push(inst);
   });
+
+  if(vivos.length
+     && matchMedia('(hover: hover) and (pointer: fine)').matches
+     && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var moldura = document.querySelector('.hero-moldura');
+    var naTela = true;
+    if('IntersectionObserver' in window && moldura){
+      new IntersectionObserver(function(e){ naTela = e[0].isIntersecting; }, { threshold: 0 }).observe(moldura);
+    }
+    /* 30 vezes por segundo bastam (a onda e lenta) e cortam pela metade o
+       custo mais alto da hero; fora da tela nao refaz nada */
+    var loop = null, ultimo = 0;
+    function tickar(agora){
+      if(naTela && !document.hidden && agora - ultimo >= 30){
+        ultimo = agora;
+        for(var i = 0; i < vivos.length; i++) vivos[i].refresh();
+      }
+      loop = requestAnimationFrame(tickar);
+    }
+    loop = requestAnimationFrame(tickar);
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden && loop){ cancelAnimationFrame(loop); loop = null; }
+      else if(!document.hidden && !loop){ loop = requestAnimationFrame(tickar); }
+    });
+  }
 })();
 </script>
 
+<script>
+/* LUZ DA HERO QUE SEGUE O MOUSE
+   O brilho laranja do fundo era fixo (as camadas de `.hero-grade.hv`).
+   Aqui a camada que segue (--gx/--gy) acompanha o mouse em tempo real,
+   SO na hero. A foto e isolada (.hv-foto) e nao recebe essa luz.
+   Suaviza com lerp e so escreve a var quando muda, pra nao repintar o
+   vidro a toa. */
+(function(){
+  var grade = document.querySelector('.hero-grade.hv');
+  var moldura = document.querySelector('.hero-moldura');
+  if(!grade || !moldura) return;
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* alvo e atual em % da caixa da grade (ponto de partida = default do CSS) */
+  var tx = 50, ty = 42, cx = 50, cy = 42;
+  var loop = null, ultX = null, ultY = null;
+
+  function passo(){
+    cx += (tx - cx) * 0.14;
+    cy += (ty - cy) * 0.14;
+    var rx = Math.round(cx * 10) / 10, ry = Math.round(cy * 10) / 10;
+    if(rx !== ultX || ry !== ultY){
+      grade.style.setProperty('--gx', rx + '%');
+      grade.style.setProperty('--gy', ry + '%');
+      ultX = rx; ultY = ry;
+    }
+    /* para quando assenta, pra nao ficar repintando o fundo do vidro */
+    if(Math.abs(tx - cx) < 0.05 && Math.abs(ty - cy) < 0.05){ loop = null; return; }
+    loop = requestAnimationFrame(passo);
+  }
+
+  moldura.addEventListener('pointermove', function(e){
+    var r = grade.getBoundingClientRect();
+    if(!r.width || !r.height) return;
+    tx = ((e.clientX - r.left) / r.width) * 100;
+    ty = ((e.clientY - r.top) / r.height) * 100;
+    if(loop === null) loop = requestAnimationFrame(passo);
+  }, { passive: true });
+})();
+</script>
+
+<!-- Motion (motion.dev), vendorizado em assets/js: o CSP do site só
+     deixa script do próprio domínio, então nada de CDN. -->
+<script src="teste.site/assets/js/nav-ind.js"></script>
+<script src="teste.site/assets/js/navbar.js"></script>
+<script src="teste.site/assets/js/viuvas.js" defer></script>
+<script src="teste.site/assets/js/gsap.min.js" defer></script>
+<script src="teste.site/assets/js/curadoria.js" defer></script>
+<script src="teste.site/assets/js/google-anima.js" defer></script>
+<script src="teste.site/assets/js/ia-anima.js" defer></script>
+<script src="teste.site/assets/js/depoimentos.js" defer></script>
+
+<!-- WhatsApp fixo no celular; some perto do bloco final e do rodapé, que já têm botão -->
+<a class="zap-fixo" href="https://wa.me/5521992268562" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp">
+  <img width="28" height="28" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg?v=2" alt="">
+</a>
+<style>
+  .zap-fixo{ display: none; }
+  @media (max-width: 767px){
+    .zap-fixo{ display: flex; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 90;
+      width: 56px; height: 56px; border-radius: 50%; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, #b51a00, #6e0f00); border: 1px solid #ff4d1a; box-shadow: 0 8px 24px rgba(0,0,0,.5);
+      transition: opacity .25s, visibility .25s; }
+    .zap-fixo.zap-fixo--fora{ opacity: 0; visibility: hidden; }
+  }
+</style>
+<script>
+  (function(){
+    var b = document.querySelector('.zap-fixo'), vistos = new Set();
+    var o = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target); });
+      b.classList.toggle('zap-fixo--fora', vistos.size > 0);
+    });
+    document.querySelectorAll('.hero, #comecar, footer').forEach(function(el){ o.observe(el); });
+  })();
+</script>
+<style>
+  .cta-garantias{ margin: 18px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .cta-gar{ font-size: 13px; line-height: 1; padding: 11px 16px; border-radius: 999px; color: #fff; display: inline-block; }
+  .cta-gar-t{ position: relative; z-index: 3; }
+  .cta-gar-t::before{ content: "✓"; color: #ff6a2b; margin-right: 8px; }
+  /* vidro so de CSS: o liquid glass de verdade em tres etiquetas travava a chegada na dobra */
+  .cta-gar{ position: relative; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04) 45%, rgba(255,255,255,.09)), rgba(14,9,7,.72);
+    border: 1px solid rgba(255,255,255,.3); box-shadow: inset 0 1px 1px rgba(255,255,255,.45), inset 0 -1px 1px rgba(255,140,80,.3), 0 6px 18px rgba(0,0,0,.35); }
+</style>
+<!-- PESO: animacao CSS de dobra fora da tela fica pausada e volta quando ela chega perto -->
+<style>
+  .dobra-parada, .dobra-parada *, .dobra-parada *::before, .dobra-parada *::after{ animation-play-state: paused !important; }
+</style>
+<script>
+  (function(){
+    if(!('IntersectionObserver' in window)) return;
+    var o = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.target.classList.toggle('dobra-parada', !e.isIntersecting); });
+    }, { rootMargin: '150px 0px' });
+    document.querySelectorAll('main section, footer').forEach(function(el){ o.observe(el); });
+  })();
+</script>
 </body>
 </html>

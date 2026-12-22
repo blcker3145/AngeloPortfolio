@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Case AtivaSolar: direção de arte e conteúdo para redes sociais. Veja o processo, as decisões de design e o resultado final.">
+<!-- previa do link no WhatsApp, Instagram, LinkedIn e Google -->
+<link rel="canonical" href="https://angelo-portfolio-tan.vercel.app/case-social-ativasolar.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Angelo Felipe">
+<meta property="og:title" content="AtivaSolar: posts para energia solar | Angelo Felipe">
+<meta property="og:description" content="Case AtivaSolar: direção de arte e conteúdo para redes sociais. Veja o processo, as decisões de design e o resultado final.">
+<meta property="og:url" content="https://angelo-portfolio-tan.vercel.app/case-social-ativasolar.html">
+<meta property="og:image" content="https://angelo-portfolio-tan.vercel.app/teste.site/assets/img/og-angelo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angelo Felipe, designer. Design que faz sua empresa ser escolhida primeiro.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- favicon: o .ico cobre navegador antigo e quem pede /favicon.ico direto;
      o .svg fica nítido em qualquer densidade; o apple-touch-icon é o atalho
      na tela inicial do iPhone (quadrado cheio, o iOS arredonda sozinho) -->
@@ -11,7 +24,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
-<title>AtivaSolar · Social Media — Case · Angelo Felipe</title>
+<title>AtivaSolar: posts para energia solar | Angelo Felipe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -29,33 +42,27 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<link href="teste.site/assets/css/liquid-glass.css" rel="stylesheet">
+<link href="teste.site/assets/css/navbar.css" rel="stylesheet">
 </head>
 <body>
 
-  <div class="header-wrap">
-    <nav class="nav">
-      <div class="nav-left">
-        <button class="nav-back" type="button" aria-label="Voltar" onclick="history.length > 1 ? history.back() : location.href = 'index.html'">
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <a class="badge" href="index.html">
-          <img class="badge-icone" width="41" height="34" decoding="async" src="teste.site/assets/Icons/Icons-Angelo.site/marca-a.svg" alt="Angelo Felipe">
-          <span>Angelo Felipe</span>
-        </a>
-      </div>
+  <div class="header-wrap bt">
+    <div class="bt-pill vidro-liquido" data-lg-dark data-vidro>
+      <button class="bt-voltar" type="button" aria-label="Voltar" onclick="history.length > 1 ? history.back() : location.href = 'index.html'">&#8249;</button>
+      <a href="index.html" class="bt-marca" aria-label="Angelo Felipe, início"><img decoding="async" width="139" height="42" src="teste.site/assets/Icons/Icons-Angelo.site/Vector-4.svg" alt=""></a>
       <div class="nav-links" id="nav-links">
-        <a href="index.html">Trabalho</a>
-        <a href="index.html">Frentes</a>
-        <a href="index.html">Método</a>
-        <a href="index.html">Sobre</a>
+        <a href="index.html#trabalho">Trabalho</a>
+        <a href="index.html#frentes">Frentes</a>
+        <a href="index.html#metodo">Método</a>
+        <a href="index.html#sobre">Sobre</a>
         <a href="precos.html">Tabela de preços</a>
       </div>
       <a href="#" class="btn-secondary" data-qualifica>Entrar em contato</a>
-      <!-- só aparece no mobile; abre/fecha a .nav-links -->
-      <button class="nav-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+      <button class="bt-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
-    </nav>
+    </div>
   </div>
 
   <main id="conteudo">
@@ -203,7 +210,7 @@
         <input class="rodape-campo" type="text" name="nome" placeholder="Seu nome" aria-label="Seu nome">
         <a href="#" class="rodape-enviar" data-qualifica>
           Solicitar Projeto
-          <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg" alt="">
+          <img loading="lazy" decoding="async" width="24" height="24" src="teste.site/assets/Icons/Icons-Angelo.site/Communication/Chat_Circle.svg?v=2" alt="">
         </a>
       </div>
     </div>
@@ -259,5 +266,9 @@
   </footer>
 
 <script src="teste.site/assets/js/case-study.js"></script>
+<script src="teste.site/assets/js/liquid-glass.js"></script>
+<script src="teste.site/assets/js/nav-ind.js"></script>
+<script src="teste.site/assets/js/navbar.js"></script>
+<script src="teste.site/assets/js/viuvas.js" defer></script>
 </body>
 </html>

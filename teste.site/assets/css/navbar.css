@@ -1,0 +1,113 @@
+/* NAVBAR da Hero, reutilizada na barra fixa da home e nas paginas internas */
+.header-wrap.bt{ padding: 16px 32px 0; background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.header-wrap.bt .bt-pill{
+  position: relative; display: flex; align-items: center; gap: 24px;
+  max-width: 1568px; margin: 0 auto; padding: 10px 12px 10px 28px;
+  border-radius: 999px; font-family: 'Inter', sans-serif;
+  --lg-s: 1.15; --lg-rim-w: 1.1px; --lg-rim-fade: 3.2px;
+}
+/* veu mais fechado que o da Hero: a barra passa por dobras claras */
+.header-wrap.bt .bt-pill,
+.header-wrap.bt .bt-pill + .lg-cover{ --lg-tint: rgba(12,8,6,.62); }
+.header-wrap.bt .bt-pill + .lg-cover{ --lg-spec: .62; --lg-glint-exp: 1.9; }
+.bt-pill .bt-marca{ display: flex; flex: none; }
+.bt-pill .bt-marca img{ height: 30px; width: auto; display: block; }
+.header-wrap.bt .bt-pill .nav-links{ flex: 1; position: relative; display: flex; justify-content: center; gap: 40px; margin: 0; padding: 0; background: none; }
+.header-wrap.bt .bt-pill .nav-links a{ font-size: 15px; font-weight: 400; color: #f3ece6; text-decoration: none; white-space: nowrap; }
+.header-wrap.bt .bt-pill .nav-links a:hover,
+.header-wrap.bt .bt-pill .nav-links a[aria-current]{ color: #ff8a3d; }
+.header-wrap.bt .bt-pill > .btn-secondary{
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: auto;
+  height: 46px; margin: 0; padding: 0 26px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.55); background: transparent;
+  color: #fff; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.bt-pill .bt-voltar{
+  flex: none; width: 40px; height: 40px; margin-left: -14px; padding: 0 0 4px;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: none;
+  color: #fff; font: 300 26px/1 'Inter', sans-serif; cursor: pointer;
+}
+.bt-pill .bt-menu{
+  display: none; flex: none; width: 40px; height: 40px; padding: 0;
+  border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: none; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+}
+.bt-pill .bt-menu span{ display: block; width: 16px; height: 1.5px; background: #fff; }
+
+.bt-pill .nav-ind{
+  position: absolute; top: 50%; left: 0; height: 28px; width: 0; border-radius: 100px;
+  z-index: -1; opacity: 0; pointer-events: none; transform: translate(0,-50%);
+  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.05));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.08), 0 4px 12px rgba(0,0,0,.25);
+  transition: opacity .22s ease;
+}
+.bt-pill .nav-ind.is-on{ opacity: 1; }
+
+@media (max-width: 1100px){
+  .header-wrap.bt{ padding: 12px 22px 0; }
+  .header-wrap.bt .bt-pill{ gap: 10px; padding: 8px 8px 8px 20px; justify-content: space-between; }
+  .bt-pill .bt-marca{ margin-right: auto; }
+  .bt-pill .bt-marca img{ height: 24px; }
+  .bt-pill .bt-voltar{ margin-left: -12px; }
+  .header-wrap.bt .bt-pill > .btn-secondary{ height: 40px; padding: 0 16px; font-size: 13px; }
+  .bt-pill .bt-menu{ display: flex; }
+  .header-wrap.bt .bt-pill .nav-links{
+    display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 30;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 10px;
+    border-radius: 24px; background: #0d0a08; border: 1px solid rgba(255,255,255,.12);
+  }
+  .header-wrap.bt .bt-pill .nav-links.is-aberto{ display: flex; }
+  .header-wrap.bt .bt-pill .nav-links a{ padding: 14px 16px; font-size: 16px; }
+}
+/* paginas internas no celular: voltar + logo + contato + menu cabem em 390 */
+@media (max-width: 420px){
+  .header-wrap.bt{ padding-left: 14px; padding-right: 14px; }
+  .header-wrap.bt .bt-pill > .btn-secondary{ padding: 0 12px; }
+}
+
+/* filtros de Precos em vidro */
+.precos-chip.vidro-liquido{
+  background: none; border: 0; box-shadow: none; overflow: visible; isolation: auto;
+  color: #f3ece6; --lg-s: .8;
+}
+.precos-chip.vidro-liquido,
+.precos-chip.vidro-liquido + .lg-cover{ --lg-tint: rgba(12,8,6,.4); }
+.precos-chip.vidro-liquido.is-ativo{ background: var(--laranja-500, #ff5900); color: #fff; }
+
+/* evita palavra viúva também nos textos criados depois (ex.: formulário) */
+p, li, blockquote, figcaption{ text-wrap: pretty; }
+
+/* =========================================================
+   BOTÕES · um padrão só no site inteiro:
+   pílula, 16px semibold, 58px de altura, ícone de 20px com traço
+   no peso do texto. O "Entrar em contato" da barra é a versão
+   compacta (46px, 15px).
+   ========================================================= */
+a.btn-primary, a.btn-secondary, a.btn-light,
+button.btn-primary, button.btn-secondary, button.btn-light{
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+a.btn-primary, a.btn-light, a.btn-secondary:not(.hero-topo *, .nav *, .bt-pill *, header *){
+  height: 58px !important; min-height: 0 !important; font-size: 16px !important;
+}
+a.btn-primary img, a.btn-secondary img, a.btn-light img, a.btn-light svg{ width: 20px !important; height: 20px !important; }
+
+/* botão principal uniforme: degradê de cima para baixo e contorno em volta
+   toda (antes o brilho ficava num canto e a linha só embaixo) */
+a.btn-primary, button.btn-primary{
+  background: linear-gradient(180deg, #a81400, #6d0c00) !important;
+  border: 1px solid rgba(255,110,40,.7) !important;
+}
+a.btn-primary:hover, button.btn-primary:hover{ background: linear-gradient(180deg, #cc1f00, #8a1000) !important; }
+.cta-final .btn-primary::after, .hero .btn-primary::after{ border-radius: 999px; }
+
+/* botão com ícone de mensagem: texto e ícone lidos como uma peça só, e verde
+   de WhatsApp ao passar o mouse (verde escuro, para o branco continuar legível) */
+a.btn-primary{ gap: 8px !important; color: #fff !important; }
+a.btn-primary:hover, a.btn-primary:focus-visible, button.btn-primary:hover{
+  background: linear-gradient(180deg, #128c4b, #0c6b39) !important;
+  border-color: #25d366 !important;
+  box-shadow: 0 10px 26px rgba(37,211,102,.30) !important;
+}
+.cta-final a.btn-primary:hover::after, .hero a.btn-primary:hover::after{ border-color: rgba(37,211,102,.75); }
