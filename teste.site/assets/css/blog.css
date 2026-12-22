@@ -1,0 +1,115 @@
+/* Blog e guias. Mesma grade dos cases: 1600px com 120px de respiro.
+   Nao usar a classe .guia: ela e a linha laranja animada do animacoes.css. */
+.blog, .artigo, .artigo-mais{ max-width: 1600px; margin: 0 auto; padding: 0 120px; }
+.blog{ padding-top: 150px; padding-bottom: 120px; }
+
+.blog-topo{ display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 48px; }
+.blog h1{ font-size: clamp(48px, 7vw, 104px); line-height: .95; letter-spacing: -.035em; color: #fff; }
+.blog-intro{ max-width: 440px; font-size: 18px; line-height: 1.5; color: #b5b5b5; }
+
+.blog-lista{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.blog-card{ display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #0f0f0f; border: 1px solid rgba(255,255,255,.1); color: inherit; text-decoration: none; transition: border-color .2s; }
+.blog-card:hover, .blog-card:focus-visible{ border-color: #ff7a33; }
+.blog-foto{ display: block; aspect-ratio: 1.28; overflow: hidden; }
+.blog-foto img{ width: 100%; height: 100%; object-fit: cover; transform: scale(1.015); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.blog-card:hover .blog-foto img{ transform: scale(1.05); }
+.blog-texto{ display: flex; flex-direction: column; flex: 1; gap: 12px; padding: 28px; }
+.blog-tema{ font-size: 14px; font-weight: 600; color: #ff7a33; }
+.blog-titulo{ font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
+.blog-desc{ font-size: 16px; line-height: 1.5; color: #b5b5b5; }
+.blog-info{ margin-top: auto; padding-top: 12px; font-size: 14px; color: #9a9a9a; }
+.blog-card--destaque{ display: grid; grid-template-columns: 1.45fr 1fr; }
+.blog-card--destaque .blog-foto{ position: relative; aspect-ratio: auto; min-height: clamp(380px, 38vw, 580px); }
+.blog-card--destaque .blog-foto img{ position: absolute; inset: 0; }
+.blog-card--destaque .blog-texto{ gap: 18px; padding: 48px; }
+.blog-card--destaque .blog-titulo{ font-size: clamp(30px, 3vw, 46px); line-height: 1.1; letter-spacing: -.025em; }
+.blog-card--destaque .blog-desc{ font-size: 18px; }
+
+.artigo{ padding-top: 130px; padding-bottom: 96px; }
+.artigo-topo{ display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; }
+.artigo-topo > div:first-child{ display: flex; flex-direction: column; align-items: flex-start; padding-top: 24px; }
+.artigo-volta{ font-size: 16px; font-weight: 600; color: #ff7a33; text-decoration: none; }
+.artigo-volta::before{ content: "‹"; margin-right: 8px; }
+.artigo h1{ margin-top: 24px; font-size: clamp(34px, 4vw, 62px); line-height: 1.06; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+.artigo-meta{ margin-top: 20px; font-size: 15px; line-height: 1.5; color: #9a9a9a; }
+.artigo-resumo{ margin-top: auto; padding: 24px 28px; border-radius: 20px; background: #1b0f09; border: 1px solid rgba(255,122,51,.35); }
+.artigo-meta + .artigo-resumo{ margin-top: 36px; }
+.artigo-resumo span{ font-size: 14px; font-weight: 700; color: #ff7a33; }
+.artigo-resumo p{ margin-top: 6px; font-size: 18px; line-height: 1.6; color: #f3ebe6; }
+.artigo strong{ color: #fff; font-weight: 600; }
+.artigo-capa{ position: relative; aspect-ratio: 1.28; border-radius: 24px; overflow: hidden; }
+.artigo-capa img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.015); }
+
+.artigo-grade{ display: grid; grid-template-columns: 240px minmax(0, 1fr) 300px; gap: 64px; align-items: start; margin-top: 88px; }
+.artigo-indice, .artigo-cta{ position: sticky; top: 112px; }
+.artigo-indice strong{ font-size: 15px; }
+.artigo-indice ol{ margin: 16px 0 0; padding: 0; list-style: none; }
+.artigo-indice li{ border-top: 1px solid rgba(255,255,255,.12); }
+.artigo-indice a{ display: block; padding: 12px 0; font-size: 15px; line-height: 1.4; color: #b5b5b5; text-decoration: none; }
+.artigo-indice a:hover, .artigo-indice a:focus-visible{ color: #ff8d50; }
+
+.artigo-texto{ font-size: 18px; line-height: 1.7; color: #d6d6d6; }
+.artigo-texto h2{ margin: 56px 0 14px; font-size: 32px; line-height: 1.2; letter-spacing: -.02em; color: #fff; text-wrap: balance; scroll-margin-top: 112px; }
+.artigo-texto > h2:first-child{ margin-top: 0; }
+.artigo-texto h3{ margin: 28px 0 8px; font-size: 20px; color: #fff; }
+.artigo-texto p{ margin: 0 0 18px; }
+.artigo-texto ul, .artigo-texto ol{ margin: 0 0 20px; padding-left: 24px; list-style: disc; }
+.artigo-texto ol{ list-style: decimal; }
+.artigo-texto li{ margin-bottom: 10px; padding-left: 4px; }
+.artigo-texto li::marker{ color: #ff7a33; }
+.artigo-texto p a, .artigo-texto li a{ color: #ff8d50; text-underline-offset: 3px; }
+.artigo-texto figure{ margin: 48px 0 0; }
+.artigo-texto figure img{ width: 100%; height: auto; border-radius: 20px; }
+.artigo-texto figcaption{ margin-top: 12px; font-size: 15px; line-height: 1.5; color: #9a9a9a; }
+.artigo-tabela{ margin: 22px 0 26px; overflow-x: auto; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; }
+.artigo-tabela table{ width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.artigo-tabela th{ text-align: left; font-size: 14px; color: #a8a8a8; font-weight: 600; background: #111; }
+.artigo-tabela th, .artigo-tabela td{ padding: 14px 18px; }
+.artigo-tabela tbody td{ border-top: 1px solid rgba(255,255,255,.09); }
+.artigo-tabela td:last-child{ color: #fff; font-variant-numeric: tabular-nums; }
+.artigo-exemplo{ padding: 18px 22px; border-radius: 14px; background: #111; }
+.artigo-case{ display: flex; align-items: center; margin-top: 48px; border-radius: 20px; overflow: hidden; background: #111; border: 1px solid rgba(255,255,255,.12); text-decoration: none; color: #b5b5b5; }
+.artigo-case img{ width: 200px; height: 140px; object-fit: cover; flex-shrink: 0; }
+.artigo-case span{ padding: 22px 26px; font-size: 16px; line-height: 1.5; }
+.artigo-case strong{ display: block; font-size: 22px; }
+.artigo-case:hover, .artigo-case:focus-visible{ border-color: #ff7a33; }
+.artigo-texto .artigo-fontes{ margin-top: 40px; font-size: 15px; }
+.artigo-texto .artigo-fontes h2{ margin: 0 0 8px; font-size: 17px; }
+
+.artigo-cta{ padding: 28px; border-radius: 24px; background: linear-gradient(160deg, #8f1500, #3a0800); }
+.artigo-cta h2{ font-size: 24px; line-height: 1.2; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
+.artigo-cta p{ margin: 12px 0 22px; font-size: 16px; line-height: 1.5; color: #f6dcd2; }
+.artigo-botao{ display: block; padding: 16px 20px; border-radius: 999px; background: #fff; color: #1a0a05; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; }
+.artigo-botao:hover{ background: #ffe6da; }
+.artigo-mais{ padding-bottom: 120px; }
+.artigo-mais > h2{ font-size: 32px; letter-spacing: -.02em; color: #fff; }
+
+@media (max-width: 1360px){
+  .blog, .artigo, .artigo-mais{ padding-left: 56px; padding-right: 56px; }
+  .artigo-topo{ gap: 48px; }
+  .artigo-grade{ grid-template-columns: 200px minmax(0, 1fr) 270px; gap: 44px; }
+}
+@media (max-width: 1100px){
+  .blog, .artigo, .artigo-mais{ padding-left: 24px; padding-right: 24px; }
+  .blog-lista{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .artigo-grade{ grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 56px; }
+  .artigo-indice{ display: none; }
+  .artigo-cta{ position: static; }
+}
+@media (max-width: 767px){
+  .blog, .artigo{ padding-top: 108px; padding-bottom: 72px; }
+  .artigo-mais{ padding-bottom: 72px; }
+  .blog-topo{ flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
+  .blog-lista, .blog-card--destaque, .artigo-topo{ grid-template-columns: minmax(0, 1fr); }
+  .blog-card--destaque .blog-foto{ min-height: 0; aspect-ratio: 1.28; }
+  .blog-texto, .blog-card--destaque .blog-texto{ padding: 24px; gap: 12px; }
+  .artigo-topo{ gap: 28px; }
+  .artigo-topo > div:first-child{ padding-top: 0; }
+  .artigo-texto{ font-size: 17px; }
+  .artigo-texto h2{ margin-top: 42px; font-size: 26px; }
+  .artigo-tabela th, .artigo-tabela td{ padding: 12px 14px; }
+  .artigo-case img{ width: 116px; height: 116px; }
+  .artigo-case span{ padding: 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce){ .blog-foto img{ transition: none; } }
+.artigo-texto .artigo-fotos{ margin: 28px 0 0; font-size: 14px; color: #9a9a9a; }
